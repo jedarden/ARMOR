@@ -7,11 +7,11 @@
     "shard_split": 98304,
     "shard_target": 32768
   },
-  "created_at": "2026-12-03T16:57:50.023740449Z",
-  "event_count": 18529,
+  "created_at": "2026-12-03T17:18:33.167067482Z",
+  "event_count": 18531,
   "format": "checkpoint-set-v2",
   "issue_count": 3084,
-  "max_local_ingestion_sequence": 18529,
+  "max_local_ingestion_sequence": 18531,
   "profile": "native-v1",
   "receipt_count": 1,
   "redaction_record_count": 14,
@@ -3324,12 +3324,12 @@
       "sha256": "dab761a9c185060849017650baa2c68744dc5fbd5b3c374bc98a72a1f377952a"
     },
     {
-      "byte_length": 37756,
+      "byte_length": 41753,
       "class": "issue",
-      "path": "set/shard/afd791531c8fe16163bf640f4ed4bda508345f4a2a49602a1990647f32926633.jsonl",
+      "path": "set/shard/f7320ffdfed3df80acf93cb2bb9c5b0f7431c822f29a7650974a680ee1d4a6d1.jsonl",
       "prefix": "armor-5d",
       "record_count": 11,
-      "sha256": "afd791531c8fe16163bf640f4ed4bda508345f4a2a49602a1990647f32926633"
+      "sha256": "f7320ffdfed3df80acf93cb2bb9c5b0f7431c822f29a7650974a680ee1d4a6d1"
     },
     {
       "byte_length": 44537,
@@ -4772,11 +4772,11 @@
       "sha256": "3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d"
     }
   ],
-  "snapshot_sequence": 18529,
+  "snapshot_sequence": 18531,
   "store_uuid": "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
   "tail": {
-    "byte_length": 4249,
-    "event_count": 11,
+    "byte_length": 4896,
+    "event_count": 13,
     "origin_range": {
       "first": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
@@ -4784,15 +4784,15 @@
       ],
       "last": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
-        18529
+        18531
       ]
     },
     "path": "set/tail.jsonl",
     "sequence_range": [
       18519,
-      18529
+      18531
     ],
-    "sha256": "df14dec9c7474b75bc4d944a942ffc319aa6e6399cbdda7d7f546b9f89619423"
+    "sha256": "98637b424aba9ea9dbc9f907aebd40b5aa98250955e02c404c4a6fadb06b7c19"
   },
-  "total_record_count": 22558
+  "total_record_count": 22560
 }
