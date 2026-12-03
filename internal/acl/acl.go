@@ -166,7 +166,7 @@ func OperationActions() map[string]string {
 //	         otherwise delete (DeleteObject(s), DeleteBucket, …)
 //	HEAD   → get            (HeadObject, HeadBucket)
 //	PUT    → put            (PutObject, UploadPart, CopyObject, CreateBucket, …)
-//	POST   → put, except POST ?delete → delete
+//	POST   → put, except a POST dispatched to DeleteObjects → delete
 //	                              (CreateMultipartUpload, UploadPart, CompleteMultipartUpload; DeleteObjects)
 //	GET    → see actionForGet (split between list and read sub-operations)
 func ActionForRequest(r *http.Request) string {
@@ -208,8 +208,9 @@ func ActionForRequest(r *http.Request) string {
 		return ActionPut
 	case http.MethodPost:
 		// DeleteObjects is a bulk delete issued as POST ?delete on the bucket;
-		// every other POST is a multipart write (create / upload-part / complete).
-		if q.Has("delete") {
+		// every other POST is a multipart write (create / upload-part / complete),
+		// including one that also carries a stray ?delete.
+		if DispatchesDeleteObjects(q) {
 			return ActionDelete
 		}
 		return ActionPut
@@ -217,6 +218,19 @@ func ActionForRequest(r *http.Request) string {
 		return actionForGet(q, bucket, key)
 	}
 	return ""
+}
+
+// DispatchesDeleteObjects reports whether a POST carrying query q is served by
+// DeleteObjects. The multipart parameters take precedence: ?uploads or a
+// non-empty ?uploadId makes the request a multipart write whatever else it
+// carries.
+//
+// handlers.HandleRoot routes on this predicate, and ActionForRequest and the
+// server's ACL middleware decide on it. They must not test ?delete on their
+// own: doing so let a credential without put create and overwrite objects by
+// adding ?delete to a multipart request (armor-c4e4d93f).
+func DispatchesDeleteObjects(q url.Values) bool {
+	return q.Has("delete") && !q.Has("uploads") && q.Get("uploadId") == ""
 }
 
 // actionForGet splits GET requests into list and read sub-operations, matching

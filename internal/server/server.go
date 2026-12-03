@@ -1697,17 +1697,23 @@ func (s *Server) wrapHandler(h http.HandlerFunc) http.HandlerFunc {
 			// key component, so fall back to the ?prefix query param so that ACL
 			// prefix restrictions are enforced correctly against the listed prefix.
 			//
-			// DeleteObjects (POST ?delete) is the one operation whose keys travel
-			// in the body rather than the URL, so there is no key to check here —
-			// and checking the empty key denies every prefix-scoped credential
-			// before the handler can look at the real ones. queue-api's litestream
-			// replica holds delete on its own prefix yet every retention batch
-			// came back 403 for exactly that reason. Skip the gate for that single
-			// sub-operation: DeleteObjects enforces the same ACLs per key and
-			// reports each denied key as an AccessDenied entry in its response.
-			bulkDelete := r.Method == http.MethodPost && r.URL.Query().Has("delete")
-
+			// DeleteObjects (POST ?delete on a bucket) is the one operation whose
+			// keys travel in the body rather than the URL, so there is no key to
+			// check here — and checking the empty key denies every prefix-scoped
+			// credential before the handler can look at the real ones. queue-api's
+			// litestream replica holds delete on its own prefix yet every
+			// retention batch came back 403 for exactly that reason. Skip the gate
+			// for that single sub-operation: DeleteObjects enforces the same ACLs
+			// per key and reports each denied key as an AccessDenied entry in its
+			// response.
+			//
+			// The exception must cover nothing else. It follows the router's own
+			// predicate, so a POST that also carries ?uploads or ?uploadId is
+			// gated as the multipart write it is dispatched as, and a URL that
+			// names a key is gated on that key (armor-c4e4d93f).
 			bucket, key := s.extractBucketAndKey(r)
+			bulkDelete := r.Method == http.MethodPost && key == "" &&
+				acl.DispatchesDeleteObjects(r.URL.Query())
 			if key == "" {
 				key = r.URL.Query().Get("prefix")
 			}

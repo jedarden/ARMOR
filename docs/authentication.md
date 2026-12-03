@@ -54,6 +54,14 @@ If no actions are specified, all verbs are permitted.
 An entry granting `delete` continues to grant `abort` (abort was part of delete
 before it became its own verb); the reverse does not hold.
 
+The verb follows the operation a request is routed to. DeleteObjects (`POST
+?delete` on a bucket) is the one operation whose ACL check is deferred to each
+key in the request body. A `POST` that carries `?uploads` or a non-empty
+`?uploadId` is a multipart write requiring `put` on the key in the URL, even if
+it also carries `?delete`. Releases 0.1.1967 through 0.1.2013 skipped the check
+for such mixed requests, so any valid credential could write any object; run a
+later release.
+
 CopyObject requires both permissions: `put` on the destination and `get` on
 the `x-amz-copy-source` object. Sources in the reserved `.armor/` namespace
 are always denied.

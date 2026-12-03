@@ -394,7 +394,11 @@ func (h *Handlers) HandleRoot(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPost:
 		// Handle multipart upload operations
 		uploadID := r.URL.Query().Get("uploadId")
-		if r.URL.Query().Has("uploads") {
+		if acl.DispatchesDeleteObjects(r.URL.Query()) {
+			// DeleteObjects (bulk delete) - uses POST with ?delete query param.
+			// The ACL middleware and the verb classifier share this predicate.
+			h.DeleteObjects(w, r, bucket)
+		} else if r.URL.Query().Has("uploads") {
 			h.CreateMultipartUpload(w, r, bucket, key)
 		} else if uploadID != "" {
 			if r.URL.Query().Get("partNumber") != "" {
@@ -402,9 +406,6 @@ func (h *Handlers) HandleRoot(w http.ResponseWriter, r *http.Request) {
 			} else {
 				h.CompleteMultipartUpload(w, r, bucket, key, uploadID)
 			}
-		} else if r.URL.Query().Has("delete") {
-			// DeleteObjects (bulk delete) - uses POST with ?delete query param
-			h.DeleteObjects(w, r, bucket)
 		} else {
 			h.writeError(w, r, "InvalidRequest", "Unsupported POST operation", 400)
 		}
