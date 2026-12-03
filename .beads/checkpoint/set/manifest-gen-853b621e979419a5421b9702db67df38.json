@@ -7,11 +7,11 @@
     "shard_split": 98304,
     "shard_target": 32768
   },
-  "created_at": "2026-12-03T17:20:55.867623711Z",
-  "event_count": 18532,
+  "created_at": "2026-12-03T17:52:46.302874419Z",
+  "event_count": 18536,
   "format": "checkpoint-set-v2",
   "issue_count": 3084,
-  "max_local_ingestion_sequence": 18532,
+  "max_local_ingestion_sequence": 18536,
   "profile": "native-v1",
   "receipt_count": 1,
   "redaction_record_count": 14,
@@ -3324,12 +3324,12 @@
       "sha256": "dab761a9c185060849017650baa2c68744dc5fbd5b3c374bc98a72a1f377952a"
     },
     {
-      "byte_length": 41753,
+      "byte_length": 48488,
       "class": "issue",
-      "path": "set/shard/f7320ffdfed3df80acf93cb2bb9c5b0f7431c822f29a7650974a680ee1d4a6d1.jsonl",
+      "path": "set/shard/c2231dc0b045778095c2e65f77e87b52fa1243990dde90b2d6834192afe98bd4.jsonl",
       "prefix": "armor-5d",
       "record_count": 11,
-      "sha256": "f7320ffdfed3df80acf93cb2bb9c5b0f7431c822f29a7650974a680ee1d4a6d1"
+      "sha256": "c2231dc0b045778095c2e65f77e87b52fa1243990dde90b2d6834192afe98bd4"
     },
     {
       "byte_length": 44537,
@@ -4772,11 +4772,11 @@
       "sha256": "3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d"
     }
   ],
-  "snapshot_sequence": 18532,
+  "snapshot_sequence": 18536,
   "store_uuid": "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
   "tail": {
-    "byte_length": 5219,
-    "event_count": 14,
+    "byte_length": 6515,
+    "event_count": 18,
     "origin_range": {
       "first": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
@@ -4784,15 +4784,15 @@
       ],
       "last": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
-        18532
+        18536
       ]
     },
     "path": "set/tail.jsonl",
     "sequence_range": [
       18519,
-      18532
+      18536
     ],
-    "sha256": "819cda0d411d0173a41e829f1154edeb6b4abb8ecb2275ed79346addd7765c35"
+    "sha256": "fe4fc76e1b8e33ac9a574b7912eb16ca9a2a9e6b9ee541561d51d691b0cef962"
   },
-  "total_record_count": 22561
+  "total_record_count": 22565
 }
