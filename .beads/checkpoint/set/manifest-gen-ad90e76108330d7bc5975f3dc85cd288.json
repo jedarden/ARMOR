@@ -7,11 +7,11 @@
     "shard_split": 98304,
     "shard_target": 32768
   },
-  "created_at": "2026-12-03T18:56:38.324083448Z",
-  "event_count": 18542,
+  "created_at": "2026-12-03T21:02:17.688470911Z",
+  "event_count": 18549,
   "format": "checkpoint-set-v2",
   "issue_count": 3085,
-  "max_local_ingestion_sequence": 18542,
+  "max_local_ingestion_sequence": 18549,
   "profile": "native-v1",
   "receipt_count": 1,
   "redaction_record_count": 14,
@@ -3324,12 +3324,12 @@
       "sha256": "dab761a9c185060849017650baa2c68744dc5fbd5b3c374bc98a72a1f377952a"
     },
     {
-      "byte_length": 55781,
+      "byte_length": 69085,
       "class": "issue",
-      "path": "set/shard/54079b993080a78aa0e6aa84a53546435a0575ef6aa04b228330e79afba7e8eb.jsonl",
+      "path": "set/shard/bf48524b8951d8784412c820fd48efc9d2e407b8e1016718b8622bceec709f01.jsonl",
       "prefix": "armor-5d",
       "record_count": 11,
-      "sha256": "54079b993080a78aa0e6aa84a53546435a0575ef6aa04b228330e79afba7e8eb"
+      "sha256": "bf48524b8951d8784412c820fd48efc9d2e407b8e1016718b8622bceec709f01"
     },
     {
       "byte_length": 44537,
@@ -4772,11 +4772,11 @@
       "sha256": "3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d"
     }
   ],
-  "snapshot_sequence": 18542,
+  "snapshot_sequence": 18549,
   "store_uuid": "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
   "tail": {
-    "byte_length": 8578,
-    "event_count": 24,
+    "byte_length": 10845,
+    "event_count": 31,
     "origin_range": {
       "first": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
@@ -4784,15 +4784,15 @@
       ],
       "last": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
-        18542
+        18549
       ]
     },
     "path": "set/tail.jsonl",
     "sequence_range": [
       18519,
-      18542
+      18549
     ],
-    "sha256": "b9c424ef0daf0045001baed643368518d233b26135745a6e99782ad9575c6e31"
+    "sha256": "fc6cd20e533b1139fc86e05372f22d34e9e4fb1ff884de53713ae233bfb069ec"
   },
-  "total_record_count": 22572
+  "total_record_count": 22579
 }
