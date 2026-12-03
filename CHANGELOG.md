@@ -20,6 +20,16 @@ Entries before 0.1.1958 were written by hand on the Forgejo releases and are
 reproduced here; entries from 0.1.1958 on were reconstructed from git history
 on 2026-09-18 (bead armor-43ec803f).
 
+## 0.1.2014 (2026-12-03)
+
+- fix(auth): gate mixed delete/multipart POST queries by the operation they dispatch to (armor-c4e4d93f)
+- fix(gate): read the bead-rs checkpoint-set-v2 layout in the documentation-status gate (armor-6a4b5e87)
+- chore(migration): record supplied inventory and truncation (armor-5df99d2b)
+- chore(migration): checkpoint inventory and ACL safety hold (armor-5df99d2b)
+- docs(release-status): retire range-reads active-regression on the measured 0.1.2013 verdict (armor-d6de0b60)
+- fix(handlers): key the v3 multipart sidecar cache by stored-object generation (armor-a6d3dd64)
+- docs(release): record ARMOR 0.1.2013 green on both release gates (armor-d3045e84)
+
 ## 0.1.2013 (2026-11-15)
 
 - fix(fleet): a SIGTERM with an unused client connection is a clean stop, not exit 1 (armor-a375f3f2)
