@@ -55,19 +55,74 @@ def load_status(root: Path) -> dict:
         raise ValueError(f"cannot read {path}: {exc}") from exc
 
 
+def read_checkpoint_object(checkpoint: Path, relative: object, pattern: str) -> bytes:
+    """Read a content-addressed checkpoint object, whose name is its digest."""
+    if not isinstance(relative, str) or not re.fullmatch(pattern, relative):
+        raise ValueError(f"invalid checkpoint object path: {relative!r}")
+    data = (checkpoint / relative).read_bytes()
+    if hashlib.sha256(data).hexdigest() != Path(relative).stem:
+        raise ValueError(f"checkpoint object has wrong digest: {relative}")
+    return data
+
+
+def set_v2_issue_lines(checkpoint: Path, root: dict) -> list[bytes]:
+    """The issue records of a checkpoint-set-v2 generation.
+
+    The pointer pins the manifest by digest, the manifest names the issue
+    shards, and a record too large to inline is a reference row to set/rec/.
+    """
+    relative = root["path"]
+    data = (checkpoint / relative).read_bytes()
+    if hashlib.sha256(data).hexdigest() != root["sha256"]:
+        raise ValueError(f"checkpoint manifest has wrong digest: {relative}")
+    manifest = json.loads(data)
+    if manifest.get("format") != "checkpoint-set-v2":
+        raise ValueError(f"unsupported checkpoint format: {manifest.get('format')!r}")
+
+    lines: list[bytes] = []
+    for shard in manifest["shards"]:
+        if shard["class"] != "issue":
+            continue
+        body = read_checkpoint_object(
+            checkpoint, shard["path"], r"set/shard/[0-9a-f]{64}\.jsonl"
+        )
+        for line in body.splitlines():
+            if json.loads(line).get("ref") is True:
+                line = read_checkpoint_object(
+                    checkpoint,
+                    json.loads(line)["path"],
+                    r"set/rec/[0-9a-f]{64}\.jsonl",
+                )
+            lines.append(line)
+    if len(lines) != manifest["issue_count"]:
+        raise ValueError(
+            f"checkpoint holds {len(lines)} issues, manifest records "
+            f"{manifest['issue_count']}"
+        )
+    return lines
+
+
 def load_bead_states(root: Path, bead_ids: set[str]) -> dict[str, str]:
-    """Read the portable, committed bead-rs snapshot used by clean CI exports."""
+    """Read the portable, committed bead-rs snapshot used by clean CI exports.
+
+    bead-rs publishes either one monolithic object under objects/ or a
+    checkpoint-set-v2 manifest under set/; both are read.
+    """
     checkpoint = root / ".beads" / "checkpoint"
     try:
         current = json.loads((checkpoint / "current.json").read_text())
-        relative = current["active_root"]["path"]
-        if not re.fullmatch(r"objects/[0-9a-f]{64}\.jsonl", relative):
-            raise ValueError(f"invalid checkpoint object path: {relative!r}")
-        data = (checkpoint / relative).read_bytes()
-        if hashlib.sha256(data).hexdigest() != Path(relative).stem:
-            raise ValueError(f"checkpoint object has wrong digest: {relative}")
+        active_root = current["active_root"]
+        relative = active_root["path"]
+        if isinstance(relative, str) and re.fullmatch(
+            r"set/manifest-gen-[0-9a-f]+\.json", relative
+        ):
+            lines = set_v2_issue_lines(checkpoint, active_root)
+        else:
+            lines = read_checkpoint_object(
+                checkpoint, relative, r"objects/[0-9a-f]{64}\.jsonl"
+            ).splitlines()
         states: dict[str, str] = {}
-        for line in data.splitlines():
+        for line in lines:
             record = json.loads(line)
             if record.get("record_type") != "issue":
                 continue

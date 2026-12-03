@@ -43,6 +43,55 @@ def write_checkpoint(root: Path, states: dict[str, str]) -> None:
     )
 
 
+def write_object(checkpoint: Path, directory: str, data: bytes) -> str:
+    relative = f"{directory}/{hashlib.sha256(data).hexdigest()}.jsonl"
+    (checkpoint / relative).parent.mkdir(parents=True, exist_ok=True)
+    (checkpoint / relative).write_bytes(data)
+    return relative
+
+
+def write_set_v2_checkpoint(root: Path, states: dict[str, str]) -> Path:
+    """The same states in bead-rs's checkpoint-set-v2 layout: one shard per
+    issue, the first record stored out of line as an oversize reference."""
+    checkpoint = root / ".beads" / "checkpoint"
+    shutil.rmtree(checkpoint, ignore_errors=True)
+    shards = []
+    for index, (bead, state) in enumerate(sorted(states.items())):
+        line = json.dumps(
+            {"record_type": "issue", "issue": {"id": bead, "base_status": state}}
+        ).encode()
+        if index == 0:
+            rel = write_object(checkpoint, "set/rec", line)
+            line = json.dumps(
+                {"record_type": "issue", "ref": True, "path": rel}
+            ).encode()
+        rel = write_object(checkpoint, "set/shard", line + b"\n")
+        shards.append({"class": "issue", "path": rel})
+    # Other keyed classes sit beside the issues and carry no bead state.
+    rel = write_object(checkpoint, "set/shard", b'{"record_type":"redaction"}\n')
+    shards.append({"class": "redaction", "path": rel})
+    manifest = json.dumps(
+        {"format": "checkpoint-set-v2", "issue_count": len(states), "shards": shards}
+    ).encode()
+    relative = "set/manifest-gen-0123abcd.json"
+    (checkpoint / relative).write_bytes(manifest)
+    (checkpoint / "current.json").write_text(
+        json.dumps(
+            {"active_root": {"path": relative,
+                             "sha256": hashlib.sha256(manifest).hexdigest()}}
+        )
+    )
+    return checkpoint
+
+
+def fixture_states(root: Path) -> dict[str, str]:
+    config = json.loads((root / "config" / STATUS.name).read_text())
+    states = {bead: "closed" for cap in config["capabilities"]
+              for bead in cap.get("evidence_beads", [])}
+    states["armor-73564f98"] = "in_progress"
+    return states
+
+
 def make_tree(tmp_path: Path) -> Path:
     root = tmp_path / "repo"
     (root / "scripts").mkdir(parents=True)
@@ -203,3 +252,42 @@ def test_operator_surface_must_link_status_document(tmp_path, document):
     result = run_gate(root)
     assert result.returncode == 1
     assert f"{document} does not link" in result.stderr
+
+
+def test_set_v2_checkpoint_is_read(tmp_path):
+    root = make_tree(tmp_path)
+    write_set_v2_checkpoint(root, fixture_states(root))
+    result = run_gate(root)
+    assert result.returncode == 0, result.stderr
+
+
+def test_set_v2_checkpoint_states_are_enforced(tmp_path):
+    root = make_tree(tmp_path)
+    states = fixture_states(root)
+    states["armor-73564f98"] = "closed"
+    write_set_v2_checkpoint(root, states)
+    result = run_gate(root)
+    assert result.returncode == 1
+    assert "active-regression has only closed evidence beads" in result.stderr
+
+
+@pytest.mark.parametrize("target", ["manifest-gen-*.json", "shard/*.jsonl", "rec/*.jsonl"])
+def test_set_v2_checkpoint_tampering_fails_closed(tmp_path, target):
+    root = make_tree(tmp_path)
+    checkpoint = write_set_v2_checkpoint(root, fixture_states(root))
+    # Every shard is tampered, so the issue shards are certainly among them.
+    for path in (checkpoint / "set").glob(target):
+        path.write_bytes(path.read_bytes() + b"\n")
+    result = run_gate(root)
+    assert result.returncode != 0
+    assert "wrong digest" in result.stderr
+
+
+def test_unknown_checkpoint_layout_fails_closed(tmp_path):
+    root = make_tree(tmp_path)
+    (root / ".beads" / "checkpoint" / "current.json").write_text(
+        json.dumps({"active_root": {"path": "../outside.jsonl", "sha256": "0"}})
+    )
+    result = run_gate(root)
+    assert result.returncode != 0
+    assert "invalid checkpoint object path" in result.stderr
