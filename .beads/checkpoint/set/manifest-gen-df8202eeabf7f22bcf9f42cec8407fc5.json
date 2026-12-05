@@ -7,11 +7,11 @@
     "shard_split": 98304,
     "shard_target": 32768
   },
-  "created_at": "2026-12-05T07:25:05.276102791Z",
-  "event_count": 18602,
+  "created_at": "2026-12-05T07:40:55.088652574Z",
+  "event_count": 18610,
   "format": "checkpoint-set-v2",
   "issue_count": 3086,
-  "max_local_ingestion_sequence": 18602,
+  "max_local_ingestion_sequence": 18610,
   "profile": "native-v1",
   "receipt_count": 1,
   "redaction_record_count": 14,
@@ -3388,12 +3388,12 @@
       "sha256": "4b749254c3cb8457880f7a8a39e1eee8b193ff99859dfe2507200b63a7e41555"
     },
     {
-      "byte_length": 219,
+      "byte_length": 220,
       "class": "issue",
-      "path": "set/shard/d2749ab9da8991d8fbd74cbc298a100df8fa3952fef39356da21016a5e055976.jsonl",
+      "path": "set/shard/d218bd5ba3efa9c37dc57d78bde0c7e177a0c95df0d184f177008a445dc5800b.jsonl",
       "prefix": "armor-5df",
       "record_count": 1,
-      "sha256": "d2749ab9da8991d8fbd74cbc298a100df8fa3952fef39356da21016a5e055976"
+      "sha256": "d218bd5ba3efa9c37dc57d78bde0c7e177a0c95df0d184f177008a445dc5800b"
     },
     {
       "byte_length": 44537,
@@ -4836,11 +4836,11 @@
       "sha256": "3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d"
     }
   ],
-  "snapshot_sequence": 18602,
+  "snapshot_sequence": 18610,
   "store_uuid": "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
   "tail": {
-    "byte_length": 28402,
-    "event_count": 84,
+    "byte_length": 30993,
+    "event_count": 92,
     "origin_range": {
       "first": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
@@ -4848,15 +4848,15 @@
       ],
       "last": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
-        18602
+        18610
       ]
     },
     "path": "set/tail.jsonl",
     "sequence_range": [
       18519,
-      18602
+      18610
     ],
-    "sha256": "c8c57d54e1e94332c316631a381650a363c3d567572c367bf32485832e29ece4"
+    "sha256": "a048ee35c3ed71f6ccb88bc09df46ba71d5f0366cb743771a4109d1494b65c01"
   },
-  "total_record_count": 22633
+  "total_record_count": 22641
 }
