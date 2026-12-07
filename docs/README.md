@@ -129,6 +129,7 @@ Contextual notes and temporary documentation:
 - **[Manifest Repair Quarantine](notes/manifest-repair-quarantine.md)** — Operator guide to manifest repair and quarantine
 - **[MEK Rotation 2026](notes/mek-rotation-2026.md)** — MEK rotation walkthrough and rotation state
 - **[Migration Inventory Classification](notes/migration-classification.md)** — Migration per-dimension count report: eight source categories, size classes, key fingerprints, outcomes, deterministic reason strings, and where each surface exposes them
+- **[kalshi-tape Post-cutoff Recovery 2026-12](notes/kalshi-tape-postcutoff-recovery-2026-12.md)** — Untrusted post-cutoff kalshi-tape recovery copy into the armor-v2 quarantine prefix (armor-c8a934be)
 - **[Starvation Resolution 2026-08-28](notes/starvation-2026-08-28-resolution.md)** — Ready-frontier starvation alert resolution, verified 2026-09-08
 - **[Starvation Watch](notes/starvation-watch.md)** — Workspace-local starvation watcher for bead frontiers
 
