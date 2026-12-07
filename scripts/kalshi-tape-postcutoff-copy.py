@@ -315,7 +315,7 @@ def main():
                         "--no-traverse"], "probe-put", transfers=1, checkers=1)
         if r["exit"] != 0:
             raise SystemExit("probe put failed (tenant ACL or endpoint); exit=%d" % r["exit"])
-        code, got, size = hash_remote(rclone, "%s%s" % (rclone.dst, probe_rel), "probe-get")
+        code, got, size = hash_remote(rclone, "%s%s" % (rclone.dst, probe_rel))
         if code != 0 or got != want or size != len(payload):
             raise SystemExit("probe round-trip mismatch; no copy will start")
         # Negative controls. The tenant MUST NOT be able to delete or to reach
@@ -454,10 +454,10 @@ def main():
         hash_errs = []
 
         def hash_one(key):
-            c1, h1, s1 = hash_remote(rclone, src_root + key, "hsrc")
+            c1, h1, s1 = hash_remote(rclone, src_root + key)
             if c1 != 0:
                 return key, None, None, None, "src-read-failed"
-            c2, h2, s2 = hash_remote(rclone, dst_root + key, "hdst")
+            c2, h2, s2 = hash_remote(rclone, dst_root + key)
             if c2 != 0:
                 return key, h1, s1, None, "dst-read-failed"
             return key, h1, s1, (h2, s2), None
