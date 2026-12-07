@@ -56,11 +56,16 @@ before the walk ended); Spot stop for its cluster is 2026-12-08 23:00Z.
 The copy reconciles against its own in-cluster snapshot; versions uploaded
 after that snapshot are not in the first pass. The recorder keeps writing
 until the Spot stop, so a final delta pass is owed after 2026-12-08 23:00Z
-and before the operator revokes the old kalshi-tape B2 key: clear the
-`armor-kalq-state` PVC contents, flip `armor-kalq-copier` replicas back to 1
-(the first run ends with the Deployment scaled to 0), and let the same
-script re-walk — already-copied keys re-verify, new keys copy, and the
-summary re-reconciles. The B2 key must NOT be revoked before that pass.
+and before the operator revokes the old kalshi-tape B2 key: scale
+`armor-kalq-copier` to `replicas: 0` (a declarative-config push — the first
+run ends with the script idling in a completed pod), let ArgoCD prune the pod,
+then prune-and-recreate the `armor-kalq-state` PVC through declarative-config
+(temporarily remove the PVC from `armor-kalq-copier.yml`, let ArgoCD prune
+with its `prune: true` policy, re-add it — this is the only sanctioned way to
+clear its contents; `kubectl delete` is prohibited) — then flip replicas back
+to 1. The same script re-walks: already-copied keys re-verify, new keys copy,
+and the summary re-reconciles against a fresh snapshot. The B2 key must NOT
+be revoked before that pass.
 
 ## Old-bucket safety
 
