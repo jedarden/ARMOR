@@ -203,8 +203,11 @@ actually run cron, but nothing on this fleet uses them.
 
 ### Manual one-off run
 
-The `armor-drift-check` WorkflowTemplate in declarative-config runs the same
-check as a one-off Argo Workflow:
+The `armor-drift-check` WorkflowTemplate in declarative-config ran the same
+check as a one-off Argo Workflow on iad-ci. **iad-ci is retired (2026-12-08)**;
+this manual workflow is NEEDS-PORT with ARMOR's CI (move-list row 10,
+`declarat-33d4f455`), so the command below is historical. Use
+`scripts/drift_check.py` directly instead:
 
 ```bash
 kubectl --kubeconfig=/home/coding/.kube/iad-ci.kubeconfig create -f - <<'WFEOF'

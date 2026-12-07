@@ -159,9 +159,12 @@ go test -v -tags=integration ./tests/integration/... -run TestMultipart5GB_Bound
 
 ## CI Configuration
 
-### iad-ci Argo Workflow Template
+### Argo Workflow Template (proposed)
 
-The integration test should run in `iad-ci` with opt-in credentials:
+iad-ci is retired (2026-12-08). A CI leg for this test belongs on the
+ardenone-cluster Argo Workflows `ci` lane with ARMOR's ported pipeline
+(move-list row 10, NEEDS-PORT, `declarat-33d4f455`). The sketch below was
+written for iad-ci; the test should run with opt-in credentials:
 
 ```yaml
 # WorkflowTemplate: armor-5gb-boundary-test

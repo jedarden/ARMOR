@@ -181,7 +181,9 @@ make help                            # the rest of the targets
   CI's lint burns the version number (0.1.2003, 0.1.2005). Bump the
   declarative-config image pin and the two script pins together.
 - The definition of done for any code change is `scripts/definition-of-done.sh`
-  green. CI (`armor-build` in iad-ci) additionally runs golangci-lint
+  green. CI (`armor-build`, formerly in iad-ci; iad-ci is retired and the
+  build is NEEDS-PORT to the ardenone-cluster `ci` lane, move-list row 10,
+  `declarat-33d4f455` — until then nothing below runs remotely) additionally runs golangci-lint
   (mirrored locally by the lint stage above), the race
   release gate, an integration-suite compile, the Docker builds, a registry
   existence check for every image, and the real-client compatibility suite
@@ -341,8 +343,11 @@ leftover, not something CI pushes.
 
 ## Hard rules (org-wide, repeated because they get broken)
 
-- No `.github/workflows/*`; CI is Argo Workflows in iad-ci, templates in
-  `declarative-config/k8s/iad-ci/argo-workflows/`.
+- No `.github/workflows/*`; CI is Argo Workflows on ardenone-cluster
+  (namespace `ci`), templates and triggers in
+  `declarative-config/k8s/ardenone-cluster/{ci,argo-events}/`. iad-ci is
+  retired (2026-12-08); ARMOR's own pipeline there is NEEDS-PORT (move-list
+  row 10, `declarat-33d4f455`).
 - No `kind: Job` / `kind: CronJob` anywhere, including examples and notes.
 - No `:latest` and no bare git SHAs for `ronaldraygun/*` images.
 - The first three bullets are enforced by `scripts/prohibited-constructs-gate.sh`

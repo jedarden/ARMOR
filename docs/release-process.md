@@ -94,6 +94,15 @@ harmless: the tag still lands on the release commit.
 
 ## What CI does
 
+> **iad-ci is retired** (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT).
+> ARMOR's CI (`armor-build`, `armor-verify`, `armor-integration` + nightly, the manual
+> drift-check workflow) is move-list row 10 (and 39) in
+> `declarative-config/docs/spot-exit/ci-move-list.md`: **NEEDS-PORT on ardenone-cluster,
+> tracked by `declarat-33d4f455`** (row 10 has its own owner). Until the port lands no
+> remote CI runs: the iad-ci paths and commands in this section are historical, so run
+> `scripts/definition-of-done.sh` locally. Ported CI runs on the ardenone-cluster Argo Workflows `ci` lane (namespace `ci`; shared `argo-ci-templates` library vendored under `declarative-config/k8s/ardenone-cluster/ci/`, one ci-generic Sensor `declarative-config/k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`, Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; porting guide `declarative-config/docs/spot-exit/ci-skeleton.md`);
+> watch it read-only with `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
+
 Pushing a commit that changes `VERSION` reaches the `armor-build`
 WorkflowTemplate in iad-ci (declarative-config
 `k8s/iad-ci/argo-workflows/armor-workflowtemplate.yml`, triggered by
@@ -228,6 +237,15 @@ still identify the original release commit. Check the public GHCR image
 separately; a private Docker Hub image alone does not prove its mirror exists.
 
 ### Live-B2 integration leg (`armor-integration`)
+
+> **iad-ci is retired** (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT).
+> ARMOR's CI (`armor-build`, `armor-verify`, `armor-integration` + nightly, the manual
+> drift-check workflow) is move-list row 10 (and 39) in
+> `declarative-config/docs/spot-exit/ci-move-list.md`: **NEEDS-PORT on ardenone-cluster,
+> tracked by `declarat-33d4f455`** (row 10 has its own owner). Until the port lands no
+> remote CI runs: the iad-ci paths and commands in this section are historical, so run
+> `scripts/definition-of-done.sh` locally. Ported CI runs on the ardenone-cluster Argo Workflows `ci` lane (namespace `ci`; shared `argo-ci-templates` library vendored under `declarative-config/k8s/ardenone-cluster/ci/`, one ci-generic Sensor `declarative-config/k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`, Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; porting guide `declarative-config/docs/spot-exit/ci-skeleton.md`);
+> watch it read-only with `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
 
 `armor-build` never executes `tests/integration`: the `integration-test`
 step runs the suite in short mode without credentials, and every test in it
@@ -403,9 +421,10 @@ else at the next convenient rollout.
 
 `scripts/drift_check.py` classifies every deployment as `current`, `stale`,
 `mismatched` or `unavailable` against the newest release tag and can file one
-deduplicated alert bead. It runs daily in iad-ci
-(`declarative-config/k8s/iad-ci/argo-workflows/armor-drift-check-*.yml`) and
-on demand:
+deduplicated alert bead. It ran daily in iad-ci
+(`declarative-config/k8s/iad-ci/argo-workflows/armor-drift-check-*.yml`; iad-ci is
+retired, so that workflow is NEEDS-PORT with row 10, `declarat-33d4f455`) and
+runs on demand:
 
 ```bash
 python3 scripts/drift_check.py                 # human report

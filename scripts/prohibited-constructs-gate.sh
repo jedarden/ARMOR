@@ -73,7 +73,7 @@ scan_rule() {
 # against its content.
 wf="$(files -type f -path '*/.github/workflows/*' -print || true)"
 if [ -n "$wf" ]; then
-	printf 'prohibited construct [workflow-file]: GitHub Actions workflows are disabled org-wide; CI runs on Argo Workflows in iad-ci:\n%s\n' "$wf" >&2
+	printf 'prohibited construct [workflow-file]: GitHub Actions workflows are disabled org-wide; CI runs on Argo Workflows on ardenone-cluster (namespace ci):\n%s\n' "$wf" >&2
 	violations=1
 fi
 

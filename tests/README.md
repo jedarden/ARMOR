@@ -4,9 +4,12 @@ Every suite under `tests/`: what it covers, the command that runs it, what it
 needs, and whether CI runs it. The local gate is
 [scripts/definition-of-done.sh](../scripts/definition-of-done.sh) (`make dod`
 is the hermetic fast lane — no network, no browser; `make dod-full` the
-full gate); CI is the `armor-build` WorkflowTemplate in iad-ci — its
-manifest lives in `declarative-config` at
-`k8s/iad-ci/argo-workflows/armor-workflowtemplate.yml`.
+full gate); CI was the `armor-build` WorkflowTemplate in iad-ci (manifest in
+`declarative-config` at `k8s/iad-ci/argo-workflows/armor-workflowtemplate.yml`).
+iad-ci is retired (2026-12-08) and the build is NEEDS-PORT to the
+ardenone-cluster Argo Workflows `ci` lane (move-list row 10,
+`declarat-33d4f455`); until it lands, "CI runs it" below means "ran on iad-ci"
+and the local gate is the only gate.
 
 Use `python3 -m pytest`, not the `pytest` shim — the shim's shebang is stale
 on NixOS hosts. The definition-of-done script makes the same choice.

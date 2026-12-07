@@ -97,6 +97,15 @@ go test -tags=integration ./tests/integration/... -short
 
 ## CI Integration
 
+> **iad-ci is retired** (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT).
+> ARMOR's CI (`armor-build`, `armor-verify`, `armor-integration` + nightly, the manual
+> drift-check workflow) is move-list row 10 (and 39) in
+> `declarative-config/docs/spot-exit/ci-move-list.md`: **NEEDS-PORT on ardenone-cluster,
+> tracked by `declarat-33d4f455`** (row 10 has its own owner). Until the port lands no
+> remote CI runs: the iad-ci paths and commands in this section are historical, so run
+> `scripts/definition-of-done.sh` locally. Ported CI runs on the ardenone-cluster Argo Workflows `ci` lane (namespace `ci`; shared `argo-ci-templates` library vendored under `declarative-config/k8s/ardenone-cluster/ci/`, one ci-generic Sensor `declarative-config/k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`, Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; porting guide `declarative-config/docs/spot-exit/ci-skeleton.md`);
+> watch it read-only with `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
+
 The suite is executed in CI by the `armor-integration` WorkflowTemplate
 (declarative-config
 `k8s/iad-ci/argo-workflows/armor-integration-workflowtemplate.yml`), nightly

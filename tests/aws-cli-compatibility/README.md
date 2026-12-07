@@ -101,7 +101,9 @@ go test -tags awscli_integration ./tests/aws-cli-compatibility/
 
 ## The armor-build compatibility gate
 
-CI exercises every matrix leg against the freshly built image: the
+CI exercised every matrix leg against the freshly built image (iad-ci is
+retired; `armor-build` is NEEDS-PORT to the ardenone-cluster `ci` lane,
+move-list row 10, `declarat-33d4f455`): the
 `compat-suite-test` step of `armor-build`
 (`declarative-config/k8s/iad-ci/argo-workflows/armor-workflowtemplate.yml`)
 installs pinned aws CLI, rclone, litestream, DuckDB, barman and boto3
