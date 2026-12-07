@@ -1,5 +1,5 @@
 {
-  "attempt_outcome_count": 930,
+  "attempt_outcome_count": 938,
   "bounds": {
     "record_inline": 65536,
     "seg_seal": 65536,
@@ -7,11 +7,11 @@
     "shard_split": 98304,
     "shard_target": 32768
   },
-  "created_at": "2026-12-05T07:41:25.679189664Z",
-  "event_count": 18611,
+  "created_at": "2026-12-07T21:33:13.164108979Z",
+  "event_count": 18675,
   "format": "checkpoint-set-v2",
-  "issue_count": 3086,
-  "max_local_ingestion_sequence": 18611,
+  "issue_count": 3088,
+  "max_local_ingestion_sequence": 18675,
   "profile": "native-v1",
   "receipt_count": 1,
   "redaction_record_count": 14,
@@ -2582,6 +2582,7 @@
     {
       "byte_length": 15726,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a3ddfb7d4b0a1ec11a2298a28488df30b05b59d77c11f870680f593c436cb723.jsonl",
       "prefix": "armor-00",
       "record_count": 8,
@@ -2590,6 +2591,7 @@
     {
       "byte_length": 56773,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/72903a35f0a93e2d3d42a1db499c7c5612b4c0781e197050088197652a0ef624.jsonl",
       "prefix": "armor-01",
       "record_count": 16,
@@ -2598,6 +2600,7 @@
     {
       "byte_length": 15004,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c01b2a941b0d7a504636af74083b681d6f522de155f3f6d12b1a3945d15b6c89.jsonl",
       "prefix": "armor-02",
       "record_count": 8,
@@ -2606,6 +2609,7 @@
     {
       "byte_length": 46469,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4b6b5f180eb2c9baf01c24a72bffd8e64a5d5ede64b2dcdf3e8d7c613a38369c.jsonl",
       "prefix": "armor-03",
       "record_count": 11,
@@ -2614,6 +2618,7 @@
     {
       "byte_length": 10618,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e851ad129d489f7b169d07df6a122afce156b5156fec8ad5700874825bb2d4d7.jsonl",
       "prefix": "armor-04",
       "record_count": 5,
@@ -2622,6 +2627,7 @@
     {
       "byte_length": 15586,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/46498c3726cb221a8e9e2bffd8fc0cb6877261ee197778679a11dd6a48c85ce5.jsonl",
       "prefix": "armor-05",
       "record_count": 10,
@@ -2630,6 +2636,7 @@
     {
       "byte_length": 20848,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9dc5e08ae1866d6c1f73dbf0c87d4af6c055f588eeb2d833491b6fd0d9197481.jsonl",
       "prefix": "armor-06",
       "record_count": 8,
@@ -2638,6 +2645,7 @@
     {
       "byte_length": 20859,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/938008716b337efff0b83ceca1f5e15a3743a67bd631ceb370d6334022793f67.jsonl",
       "prefix": "armor-07",
       "record_count": 6,
@@ -2646,6 +2654,7 @@
     {
       "byte_length": 33897,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7624e190a3377ca86b167dceec9f61642f0c2dea6c15ed1615cbf33e89338968.jsonl",
       "prefix": "armor-08",
       "record_count": 11,
@@ -2654,6 +2663,7 @@
     {
       "byte_length": 42450,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/da7e577ac107a0d19abd76cf6b1cfe3c1fe033fee7c6a6c6c8d80ccd2bb506e9.jsonl",
       "prefix": "armor-09",
       "record_count": 15,
@@ -2662,6 +2672,7 @@
     {
       "byte_length": 24176,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/eb77917f1473f5a40e3faa80f57287f4ea458b7030a4e4188757ce32bb1e75d9.jsonl",
       "prefix": "armor-0a",
       "record_count": 12,
@@ -2670,6 +2681,7 @@
     {
       "byte_length": 15233,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/33d39d9123c7b4628b6099d714d6573cef4422da880fc05293b73212a08b24e5.jsonl",
       "prefix": "armor-0b",
       "record_count": 8,
@@ -2678,6 +2690,7 @@
     {
       "byte_length": 13230,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/366d587a4c452da4263ea696c0f215b38531655f09d8a5dbb35c87cc84984c5d.jsonl",
       "prefix": "armor-0c",
       "record_count": 8,
@@ -2686,6 +2699,7 @@
     {
       "byte_length": 42648,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c454c36f26d553e66cd6125975155d98b98693167a34d3f646a4cc4e658ae8a8.jsonl",
       "prefix": "armor-0d",
       "record_count": 18,
@@ -2694,6 +2708,7 @@
     {
       "byte_length": 45124,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a163c33af1deed6bb439cc2cb1a48bdaa8ed3f2fe90ea1a6fbf3cc44ba9ae2c4.jsonl",
       "prefix": "armor-0e",
       "record_count": 15,
@@ -2702,6 +2717,7 @@
     {
       "byte_length": 30504,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/de2df406d7ac79bde87328c7cd89a023b8d0f8dbe759e0f16effcf24fbee9f3b.jsonl",
       "prefix": "armor-0f",
       "record_count": 12,
@@ -2710,6 +2726,7 @@
     {
       "byte_length": 46622,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2feab63062f18cc5f07aa423a927f16221d1b00281fe010444bd840b4d248598.jsonl",
       "prefix": "armor-10",
       "record_count": 14,
@@ -2718,6 +2735,7 @@
     {
       "byte_length": 35602,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/035a4667e7a8465f3738040ea1dadba9c6f6cfa96f5746197612d635ac34bb53.jsonl",
       "prefix": "armor-11",
       "record_count": 9,
@@ -2726,6 +2744,7 @@
     {
       "byte_length": 76668,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0d4b13abbcfbdda7f77fcf6a1493a5c04ca8212cea1d0df7f5706f54f6527f7c.jsonl",
       "prefix": "armor-12",
       "record_count": 22,
@@ -2734,6 +2753,7 @@
     {
       "byte_length": 32525,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/16f7f05433676d9cd922ba8a44524b023c3cd673ba3dcac4b0d68f206e0b9098.jsonl",
       "prefix": "armor-13",
       "record_count": 10,
@@ -2742,6 +2762,7 @@
     {
       "byte_length": 27182,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7d7e8ef060cc90b30e780eacba8820d141ea5bd3cfbbddbfa30f89e93419c414.jsonl",
       "prefix": "armor-14",
       "record_count": 10,
@@ -2750,6 +2771,7 @@
     {
       "byte_length": 17334,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/97732d6fb1d0d31818502ddf239fd85317fac9dc955b29e0a381b30f99628e9e.jsonl",
       "prefix": "armor-15",
       "record_count": 9,
@@ -2758,6 +2780,7 @@
     {
       "byte_length": 60004,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/bfdf1184b29563b4c7dec64236721310dd4bdf126efa678e6c33f9446a2684f2.jsonl",
       "prefix": "armor-16",
       "record_count": 16,
@@ -2766,6 +2789,7 @@
     {
       "byte_length": 23677,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/62cf3b865dc6d31f542d6d3d0edfdac9940f5d3d1f56a68e7ab4fc473b6e1273.jsonl",
       "prefix": "armor-17",
       "record_count": 12,
@@ -2774,6 +2798,7 @@
     {
       "byte_length": 12425,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/bd34b169cce4f6948efe91758d7895debaf762ae40edf36d5c96b1594f8a126d.jsonl",
       "prefix": "armor-18",
       "record_count": 7,
@@ -2782,6 +2807,7 @@
     {
       "byte_length": 48925,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2a41895056d2fa0c2d7225bc7a4ecf3de9027bd69872f2245daefb927f907db0.jsonl",
       "prefix": "armor-19",
       "record_count": 16,
@@ -2790,6 +2816,7 @@
     {
       "byte_length": 21749,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/bbd9acb7617fdcf0d9c688567aa4d72b1ca437f17baa414443897191976d7dcf.jsonl",
       "prefix": "armor-1a",
       "record_count": 8,
@@ -2798,6 +2825,7 @@
     {
       "byte_length": 39652,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c9d1384b5af271733065343ce91f5a70a27afd9f88ebc4872a33baee6aae94e2.jsonl",
       "prefix": "armor-1b",
       "record_count": 12,
@@ -2806,6 +2834,7 @@
     {
       "byte_length": 14906,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cd9f6eed053d6a57ec99a95a1ae56d2ab94fff4c005deab4fb83950e5a3a8be1.jsonl",
       "prefix": "armor-1c",
       "record_count": 6,
@@ -2814,6 +2843,7 @@
     {
       "byte_length": 21591,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/34206e71b5a74cfd158c6c5d5dcacf9f79fe38870d66ddacff6e0e33c8221bc5.jsonl",
       "prefix": "armor-1d",
       "record_count": 9,
@@ -2822,6 +2852,7 @@
     {
       "byte_length": 25680,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e9dc6f16547693a24e4b6963b2908e0a73b0618569851ef23664242f06939e51.jsonl",
       "prefix": "armor-1e",
       "record_count": 11,
@@ -2830,6 +2861,7 @@
     {
       "byte_length": 37569,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6a4f74e97b0406979f0423df388d7a367242fb4f9dacd64e8dacc5e67d10185a.jsonl",
       "prefix": "armor-1f",
       "record_count": 14,
@@ -2838,6 +2870,7 @@
     {
       "byte_length": 22002,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/fa4c3b15acbe0adcd571e66ede4a74d8beb25b4e5bbbec14eb68820ee999918d.jsonl",
       "prefix": "armor-20",
       "record_count": 8,
@@ -2846,22 +2879,25 @@
     {
       "byte_length": 59005,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ca72f645bc02cd373ffe80dfbb7d97b41dd050573a72eb03490e0b08ba772336.jsonl",
       "prefix": "armor-21",
       "record_count": 15,
       "sha256": "ca72f645bc02cd373ffe80dfbb7d97b41dd050573a72eb03490e0b08ba772336"
     },
     {
-      "byte_length": 30176,
+      "byte_length": 47128,
       "class": "issue",
-      "path": "set/shard/d8a7bd8c0dd79d4ff0e201dd05711484b44e3b3b7327bf76aad165871c7a9e8f.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/0344fb03467829e384c16a6ce3e53e165a457c7f121bd42cfb592c0663ee7920.jsonl",
       "prefix": "armor-22",
-      "record_count": 10,
-      "sha256": "d8a7bd8c0dd79d4ff0e201dd05711484b44e3b3b7327bf76aad165871c7a9e8f"
+      "record_count": 11,
+      "sha256": "0344fb03467829e384c16a6ce3e53e165a457c7f121bd42cfb592c0663ee7920"
     },
     {
       "byte_length": 11287,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b2c8f2beeee3eca8d0ec366a61de85e056e189c7a773c731c9d936b5f4610fa0.jsonl",
       "prefix": "armor-23",
       "record_count": 7,
@@ -2870,6 +2906,7 @@
     {
       "byte_length": 28399,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9f53b40a8f86daf9d49861105b457c594a44982c75e858ea992f675a46df1236.jsonl",
       "prefix": "armor-24",
       "record_count": 12,
@@ -2878,6 +2915,7 @@
     {
       "byte_length": 20375,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/daccc529d114991a6f48011730d20678e92f40d6ba8fba82c2e16544664ca5d7.jsonl",
       "prefix": "armor-25",
       "record_count": 8,
@@ -2886,6 +2924,7 @@
     {
       "byte_length": 32251,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0f71e4210d1ebd7ab4fb03c547460948ae5d53673957d07aa02fcfd50185cd91.jsonl",
       "prefix": "armor-26",
       "record_count": 11,
@@ -2894,6 +2933,7 @@
     {
       "byte_length": 34407,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/092dbfbcee382e5c91c78dfa90324e574103bfb919bb917e7f7f1c018c337333.jsonl",
       "prefix": "armor-27",
       "record_count": 13,
@@ -2902,6 +2942,7 @@
     {
       "byte_length": 30417,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/48e58555d04045036d657efaba4018ccc5d46c5f0a4d25f5e79b8c115ae08a30.jsonl",
       "prefix": "armor-28",
       "record_count": 12,
@@ -2910,6 +2951,7 @@
     {
       "byte_length": 28852,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dfd8684e0493e00d42cc49167c2cb90e0dd227ab9ac187b3bd315ac85e4e0ee4.jsonl",
       "prefix": "armor-29",
       "record_count": 8,
@@ -2918,6 +2960,7 @@
     {
       "byte_length": 13796,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0ea055ed6c8482c4026c6479acc93727720c284508fbaa55e75b39ad8f603a59.jsonl",
       "prefix": "armor-2a",
       "record_count": 7,
@@ -2926,6 +2969,7 @@
     {
       "byte_length": 16832,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7f2d8c7bcb43a4c7234a13899d77ec9dfd4523434a188738ee8d85f557b9a0e6.jsonl",
       "prefix": "armor-2b",
       "record_count": 9,
@@ -2934,6 +2978,7 @@
     {
       "byte_length": 23679,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/01e7f7dc3ac66614ea4277f5eb2c701d9876cec348f9f7912250dd41db4beaad.jsonl",
       "prefix": "armor-2c",
       "record_count": 8,
@@ -2942,6 +2987,7 @@
     {
       "byte_length": 15686,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8f1f65cfe157652b0c0e627ff03edef54f7cba1b2fd7a7a4152a8ee4595e0250.jsonl",
       "prefix": "armor-2d",
       "record_count": 10,
@@ -2950,6 +2996,7 @@
     {
       "byte_length": 30434,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0c368db1386c6071a71c997d5b28da646d619fe50137b9f2c4edd644058a1aa6.jsonl",
       "prefix": "armor-2e",
       "record_count": 12,
@@ -2958,6 +3005,7 @@
     {
       "byte_length": 32309,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7d88bb18428606a543c93931a78dd52a35351b1504ee78834d7ec81cb9e14f5c.jsonl",
       "prefix": "armor-2f",
       "record_count": 9,
@@ -2966,6 +3014,7 @@
     {
       "byte_length": 32493,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/46c1b613c82aadeb0155ffdcca7431b746ec3eb879796554ed4487ea10afd8dc.jsonl",
       "prefix": "armor-30",
       "record_count": 14,
@@ -2974,6 +3023,7 @@
     {
       "byte_length": 23362,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0365a20ab475716e0220af7cb0a3bf87648f4c6acfb4fa1ade536ec537399c6e.jsonl",
       "prefix": "armor-31",
       "record_count": 10,
@@ -2982,6 +3032,7 @@
     {
       "byte_length": 25538,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c2b1dfa28206a61c98fadd5b8e6559430acbaa21e472ec666db3b29805f86b34.jsonl",
       "prefix": "armor-32",
       "record_count": 9,
@@ -2990,6 +3041,7 @@
     {
       "byte_length": 49451,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/64b62a37633bb2c7903866740c06e735b5f6b5081185d1ed4efbbfd31ce8ddd3.jsonl",
       "prefix": "armor-33",
       "record_count": 13,
@@ -2998,6 +3050,7 @@
     {
       "byte_length": 41714,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e3183122701cb5146132f5c15cb83d909089e8b51c7bb045dbdb8d455e3a2094.jsonl",
       "prefix": "armor-34",
       "record_count": 18,
@@ -3006,6 +3059,7 @@
     {
       "byte_length": 28049,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e45f0fa8ab60a1e546503ca85e0a32222344751d98e720044b4a8a1aa7a111b8.jsonl",
       "prefix": "armor-35",
       "record_count": 11,
@@ -3014,6 +3068,7 @@
     {
       "byte_length": 38571,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/204e9ce8653f11b43e32a6b7eb709997c19220abf5d203cd86ef3efc6369179b.jsonl",
       "prefix": "armor-36",
       "record_count": 14,
@@ -3022,6 +3077,7 @@
     {
       "byte_length": 12792,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/56efc6f75dd4866cfdb1e14d74e8055b280ef8325f51d36b2aee86ea90d0b641.jsonl",
       "prefix": "armor-37",
       "record_count": 4,
@@ -3030,6 +3086,7 @@
     {
       "byte_length": 21182,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5886a76bed706c87b9a5723a23f6f41f7998c918492e758869a5b4c8e7df284b.jsonl",
       "prefix": "armor-38",
       "record_count": 9,
@@ -3038,6 +3095,7 @@
     {
       "byte_length": 13106,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9b648422b3f8d919c7a54b8cb1dc37624d2dbac81bc88ea27e57eb67b62404d4.jsonl",
       "prefix": "armor-39",
       "record_count": 8,
@@ -3046,6 +3104,7 @@
     {
       "byte_length": 54386,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/24e439d51caa20bae8cb7da298e9cc2dfaaff52672cc57c02f98b62ded2bcdc1.jsonl",
       "prefix": "armor-3a",
       "record_count": 20,
@@ -3054,6 +3113,7 @@
     {
       "byte_length": 49103,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dd7aa4c30ee3a5bfed764977204e9b84417360e5f59b9db37c3f924cb358d7ec.jsonl",
       "prefix": "armor-3b",
       "record_count": 14,
@@ -3062,6 +3122,7 @@
     {
       "byte_length": 29953,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/eff70c196dbc46c4f0aff79e73f80d55035cae919c04fb1a14378c1509a3bb24.jsonl",
       "prefix": "armor-3c",
       "record_count": 17,
@@ -3070,6 +3131,7 @@
     {
       "byte_length": 30736,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ab0546d08f448b827515a2ee73f2d1dfc85c57d66424f5ee295dd1383dbb9cb1.jsonl",
       "prefix": "armor-3d",
       "record_count": 13,
@@ -3078,6 +3140,7 @@
     {
       "byte_length": 37690,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dbd34d6f37bd978523de70a2c93f41567220aa6fa7c121ccb5605ee2c7aa4ce8.jsonl",
       "prefix": "armor-3e",
       "record_count": 11,
@@ -3086,6 +3149,7 @@
     {
       "byte_length": 30344,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/20f96c6b703748e3b4362cf864a7a24aac8078dffb0319c48604a5894966287f.jsonl",
       "prefix": "armor-3f",
       "record_count": 18,
@@ -3094,6 +3158,7 @@
     {
       "byte_length": 50014,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7f4d844b9eb4e246216d7d72eba369e4324287bebb16476a252af8e8d79367ff.jsonl",
       "prefix": "armor-40",
       "record_count": 17,
@@ -3102,6 +3167,7 @@
     {
       "byte_length": 64212,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/48f435fbefb314c51b395c04d40f3fdd2254b836c208bca7c788a8d189a8b808.jsonl",
       "prefix": "armor-41",
       "record_count": 10,
@@ -3110,6 +3176,7 @@
     {
       "byte_length": 49425,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6cb2010db725bc9c16c1683e1b3734239d7cce97d5c28235fa8aa0e4629c7b82.jsonl",
       "prefix": "armor-42",
       "record_count": 15,
@@ -3118,6 +3185,7 @@
     {
       "byte_length": 27464,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5637b61a8f608a11d55232028803ff06eeb13ead094b7bc28e87766d39761865.jsonl",
       "prefix": "armor-43",
       "record_count": 9,
@@ -3126,6 +3194,7 @@
     {
       "byte_length": 46098,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/00f2ad076b0bf3cedb803a22754d68bb4ed536bb5b6d6fbc3347c4ef5e1cda65.jsonl",
       "prefix": "armor-44",
       "record_count": 14,
@@ -3134,6 +3203,7 @@
     {
       "byte_length": 45380,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/fff7aeb6963e45416b10389dc006bb075a6aac753d2909107108d53d3ab26cd7.jsonl",
       "prefix": "armor-45",
       "record_count": 10,
@@ -3142,6 +3212,7 @@
     {
       "byte_length": 38941,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dea08e78cece50464d4d5a4b3a8ac052e754ab4e94d519139026278628530abe.jsonl",
       "prefix": "armor-46",
       "record_count": 16,
@@ -3150,6 +3221,7 @@
     {
       "byte_length": 21173,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8407e467bc033343ec3c78a20fc6634816447c9d281e0063c51f45e419051824.jsonl",
       "prefix": "armor-47",
       "record_count": 10,
@@ -3158,6 +3230,7 @@
     {
       "byte_length": 24969,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d7f11b7e9c9baf66ae7b0d8685ae7b714600e0f733d81cc9c508283f46a22720.jsonl",
       "prefix": "armor-48",
       "record_count": 10,
@@ -3166,6 +3239,7 @@
     {
       "byte_length": 21475,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ee46a8ef7c81e72fb297ec237ade121de665de01db66b7fe2a56dadb982f2d2f.jsonl",
       "prefix": "armor-49",
       "record_count": 10,
@@ -3174,6 +3248,7 @@
     {
       "byte_length": 45085,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6b7784110334fca510e28578009c62b73e3ea1dddd95c83194738a747b1c6646.jsonl",
       "prefix": "armor-4a",
       "record_count": 8,
@@ -3182,6 +3257,7 @@
     {
       "byte_length": 24741,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4ea01736304cc4bd2f4d4610434db9e4837339c7dbc48c70f93394d594328a70.jsonl",
       "prefix": "armor-4b",
       "record_count": 11,
@@ -3190,6 +3266,7 @@
     {
       "byte_length": 38833,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7081c46a8cb49c35ca953500ae03b133287eea255511fd4c72f03e419af22734.jsonl",
       "prefix": "armor-4c",
       "record_count": 15,
@@ -3198,6 +3275,7 @@
     {
       "byte_length": 21636,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2f9cfe0e7f713d41d80f9fde3857690aec2ee9ffedbd7971c5be88c09ae85102.jsonl",
       "prefix": "armor-4d",
       "record_count": 11,
@@ -3206,6 +3284,7 @@
     {
       "byte_length": 42724,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/89cdf7e82b6035ac2394a2558e812a066904bdf37ef7e92df990c36e7be2a025.jsonl",
       "prefix": "armor-4e",
       "record_count": 14,
@@ -3214,6 +3293,7 @@
     {
       "byte_length": 28322,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a052b28487fc055c1c1ee4d5b4d1ff53d956dac23248774fe560379f57c79341.jsonl",
       "prefix": "armor-4f",
       "record_count": 11,
@@ -3222,6 +3302,7 @@
     {
       "byte_length": 41911,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5348131c207302cbdeb0d46a8c1a65a26dbafeb96b9d50e9429c9459c2027a69.jsonl",
       "prefix": "armor-50",
       "record_count": 10,
@@ -3230,6 +3311,7 @@
     {
       "byte_length": 26513,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/de54a3b289de3c19b0e368cef88fc4bf5f80c0c46af252e4c9f3780f5c93a051.jsonl",
       "prefix": "armor-51",
       "record_count": 8,
@@ -3238,6 +3320,7 @@
     {
       "byte_length": 37705,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/571411b382efd145536eebb4833abc65f40b98a22cfa1e2f341d2473ded88ea1.jsonl",
       "prefix": "armor-52",
       "record_count": 20,
@@ -3246,6 +3329,7 @@
     {
       "byte_length": 47985,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8ece47480c780bec45d131104a9fb65ab3d63af7f7650e1787faef16a5930365.jsonl",
       "prefix": "armor-53",
       "record_count": 11,
@@ -3254,6 +3338,7 @@
     {
       "byte_length": 25733,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4e5ebcbfea2f5f30b6a19a796d1e293212cf73b22c906f5b48858748bc223bd7.jsonl",
       "prefix": "armor-54",
       "record_count": 12,
@@ -3262,6 +3347,7 @@
     {
       "byte_length": 43756,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/79fcdd425e3f64c8a9551f4d15a96365e8081c604ab7012d978458be4a7626a3.jsonl",
       "prefix": "armor-55",
       "record_count": 13,
@@ -3270,6 +3356,7 @@
     {
       "byte_length": 62783,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/36b583d825e5b7e87374262116c7969746108f99db6d4eb3384c5c95d3da7b87.jsonl",
       "prefix": "armor-56",
       "record_count": 14,
@@ -3278,6 +3365,7 @@
     {
       "byte_length": 36950,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d3dc57a7fe88dba6fe5cef6dc998893819c9f1b8d25a8b8b588a4d51f9e941ab.jsonl",
       "prefix": "armor-57",
       "record_count": 15,
@@ -3286,6 +3374,7 @@
     {
       "byte_length": 36006,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e39a967ebe401f15045f097158ac61c6f05e826926304188a541e9a49ed3543d.jsonl",
       "prefix": "armor-58",
       "record_count": 11,
@@ -3294,6 +3383,7 @@
     {
       "byte_length": 34505,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c92366e641fdfc5672c608efc5ebac3f9092a44de377e5a3aa92f1dc3083f780.jsonl",
       "prefix": "armor-59",
       "record_count": 12,
@@ -3302,6 +3392,7 @@
     {
       "byte_length": 22507,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0eb18bcfc98435c8232a08d7fe18268a745ef8a05b9ce08e534d30c3d347e651.jsonl",
       "prefix": "armor-5a",
       "record_count": 10,
@@ -3310,6 +3401,7 @@
     {
       "byte_length": 43776,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d3319eee923053d5c013d525d5092eae217665809cfbd29c62951762c2d45494.jsonl",
       "prefix": "armor-5b",
       "record_count": 11,
@@ -3318,6 +3410,7 @@
     {
       "byte_length": 34940,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dab761a9c185060849017650baa2c68744dc5fbd5b3c374bc98a72a1f377952a.jsonl",
       "prefix": "armor-5c",
       "record_count": 14,
@@ -3326,6 +3419,7 @@
     {
       "byte_length": 5263,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cb2a4018db3ed9d7015222807fd22bae235acc10a196f8d9e765cba45933b992.jsonl",
       "prefix": "armor-5d1",
       "record_count": 2,
@@ -3334,6 +3428,7 @@
     {
       "byte_length": 1676,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6e93254b6c5ecc057806f2d430ff6885061264f6b804b64cb7548ba855848800.jsonl",
       "prefix": "armor-5d4",
       "record_count": 1,
@@ -3342,6 +3437,7 @@
     {
       "byte_length": 561,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f8bae69bae3b100df56be8e43ad3f6fecc5277b1ad72761855b45f45c59ce0ac.jsonl",
       "prefix": "armor-5d5",
       "record_count": 1,
@@ -3350,6 +3446,7 @@
     {
       "byte_length": 4956,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6749e4f7fcb9d9447a0044cd7021512d439a3757268665ef4f8404c5ce394414.jsonl",
       "prefix": "armor-5d7",
       "record_count": 1,
@@ -3358,6 +3455,7 @@
     {
       "byte_length": 2033,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3e016adfd48067c38ffc62bb927ccee2edb58950cf8afa5926baec24c32ad2e3.jsonl",
       "prefix": "armor-5d8",
       "record_count": 2,
@@ -3366,6 +3464,7 @@
     {
       "byte_length": 4211,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e9a67d8461aeae61b5cc60cd4569765b486eecc6a30525563c662551f5bd4cd6.jsonl",
       "prefix": "armor-5d9",
       "record_count": 1,
@@ -3374,6 +3473,7 @@
     {
       "byte_length": 4740,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5ba59c9ad1e1109c5308446365040d10f149a894315d87e0b8dc117bdc04390d.jsonl",
       "prefix": "armor-5dc",
       "record_count": 1,
@@ -3382,6 +3482,7 @@
     {
       "byte_length": 1123,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4b749254c3cb8457880f7a8a39e1eee8b193ff99859dfe2507200b63a7e41555.jsonl",
       "prefix": "armor-5de",
       "record_count": 1,
@@ -3390,14 +3491,16 @@
     {
       "byte_length": 220,
       "class": "issue",
-      "path": "set/shard/25b335908a7a5ebce7b36437cebfdbe683643bc5137b0c7422806f6c382f8890.jsonl",
+      "has_oversize_records": true,
+      "path": "set/shard/fdeb37dd47c98d5d40fdf0bfe16a95225a21147d00c84e66f66b936a6da094be.jsonl",
       "prefix": "armor-5df",
       "record_count": 1,
-      "sha256": "25b335908a7a5ebce7b36437cebfdbe683643bc5137b0c7422806f6c382f8890"
+      "sha256": "fdeb37dd47c98d5d40fdf0bfe16a95225a21147d00c84e66f66b936a6da094be"
     },
     {
       "byte_length": 44537,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/430aeda0b8c523cc7c02a0c1bdd46e25cb6c28cbcbb0b27e8c3d6662b0a65fc3.jsonl",
       "prefix": "armor-5e",
       "record_count": 17,
@@ -3406,6 +3509,7 @@
     {
       "byte_length": 38639,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ea61e2b600ecdc39261443ab2cb3fdd364842d69ce5c16559175d67a0ef1ba88.jsonl",
       "prefix": "armor-5f",
       "record_count": 11,
@@ -3414,6 +3518,7 @@
     {
       "byte_length": 37521,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dfab76ce8ba21cea4095176926f71ab459e6864f6a85d2f0d9569463821b940b.jsonl",
       "prefix": "armor-60",
       "record_count": 14,
@@ -3422,6 +3527,7 @@
     {
       "byte_length": 31909,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ba46d338c7a066806b0a7e2dc274f75f92ab7946c769912f81ddacc7d0fdcdd1.jsonl",
       "prefix": "armor-61",
       "record_count": 6,
@@ -3430,6 +3536,7 @@
     {
       "byte_length": 20227,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/bbf6706d60abec7f9361076d4ee10cb936e79b50c334f892583dcebffa666bed.jsonl",
       "prefix": "armor-62",
       "record_count": 9,
@@ -3438,6 +3545,7 @@
     {
       "byte_length": 28162,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/52d37b7d740e5ff8db882d3ffdd6cd198ec7ce6762c3273f373c12d209b3f9ef.jsonl",
       "prefix": "armor-63",
       "record_count": 10,
@@ -3446,6 +3554,7 @@
     {
       "byte_length": 16572,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/80b6237742d1f5c2f782e0a56aeed13908c19728c5e2dfae79e6c98f27df12ac.jsonl",
       "prefix": "armor-64",
       "record_count": 13,
@@ -3454,6 +3563,7 @@
     {
       "byte_length": 24411,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/42cbe4bc841e1acd2367b24470c0092388e66c7103d19ce90b785da02a648780.jsonl",
       "prefix": "armor-65",
       "record_count": 7,
@@ -3462,6 +3572,7 @@
     {
       "byte_length": 25576,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/274384443ac515056d3d9e05f010cf47658505216160e4f005bbf3ae57a035dd.jsonl",
       "prefix": "armor-66",
       "record_count": 13,
@@ -3470,6 +3581,7 @@
     {
       "byte_length": 42703,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f00bb2da045333e65e4ff3f2176f46b71a002bfd4ff75b5ce6b20c3f3f193c23.jsonl",
       "prefix": "armor-67",
       "record_count": 18,
@@ -3478,6 +3590,7 @@
     {
       "byte_length": 45630,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b4f3bee855b6d8f7b38327cec8ec355dbe99b58d37ceb305eb9c812ce50dadf5.jsonl",
       "prefix": "armor-68",
       "record_count": 16,
@@ -3486,6 +3599,7 @@
     {
       "byte_length": 44892,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2c1c422fb781c24ce4b3179992c9fe2a3fb2dd9fef21649bfe49e2ab4815384c.jsonl",
       "prefix": "armor-69",
       "record_count": 16,
@@ -3494,6 +3608,7 @@
     {
       "byte_length": 34328,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/75c4fe9cbec7887304c4c0193858c04ebc39dcf01a1f3d1d6b765071e1250569.jsonl",
       "prefix": "armor-6a",
       "record_count": 13,
@@ -3502,6 +3617,7 @@
     {
       "byte_length": 30553,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f7dd3ac7366c821470994800734b470f2065d5ae3e2771ff6236e35eac2d6e71.jsonl",
       "prefix": "armor-6b",
       "record_count": 11,
@@ -3510,6 +3626,7 @@
     {
       "byte_length": 20134,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/64c8457bcdb13e8f622de4f7019f1c8cdfe64d40634b1115744e5073f66b0794.jsonl",
       "prefix": "armor-6c",
       "record_count": 8,
@@ -3518,6 +3635,7 @@
     {
       "byte_length": 45824,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f33f76481102b625343981426506a1ee44097055002a4485298cd2caee99f81d.jsonl",
       "prefix": "armor-6d",
       "record_count": 11,
@@ -3526,6 +3644,7 @@
     {
       "byte_length": 51124,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a0a425a4b1d951bd8738ff087f407884caa99d7f33bad52e05ea0d83cd8e3f9f.jsonl",
       "prefix": "armor-6e",
       "record_count": 15,
@@ -3534,6 +3653,7 @@
     {
       "byte_length": 28988,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/24f1abeeea627fe27a40ea72ee9e00c5c23e3651cd97081973e1a4bdf76bf83e.jsonl",
       "prefix": "armor-6f",
       "record_count": 9,
@@ -3542,6 +3662,7 @@
     {
       "byte_length": 22155,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/10d2917e1da14fe2eeeb638738171abbf09a278acf9c12797ee4aaab64a2f1bc.jsonl",
       "prefix": "armor-70",
       "record_count": 10,
@@ -3550,6 +3671,7 @@
     {
       "byte_length": 43796,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7b217b94c722aef6652ad2370f7680c712ef50b87a512953f589d8cb827b0baf.jsonl",
       "prefix": "armor-71",
       "record_count": 12,
@@ -3558,6 +3680,7 @@
     {
       "byte_length": 7096,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3ae00e8b29b4fd5fc3021e29c6d01efb79f2e193e30ae3c8d01805a72a59d120.jsonl",
       "prefix": "armor-72",
       "record_count": 3,
@@ -3566,6 +3689,7 @@
     {
       "byte_length": 44722,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/def79353404ac08d259b3eb02fe4e486d956db8eca02b99ebdad49ab4fc30eb0.jsonl",
       "prefix": "armor-73",
       "record_count": 16,
@@ -3574,6 +3698,7 @@
     {
       "byte_length": 37704,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dff11f5b24573c9bdf4813c7cbb0e5cadfc31bb83e28667bd55e22d50cfede11.jsonl",
       "prefix": "armor-74",
       "record_count": 16,
@@ -3582,6 +3707,7 @@
     {
       "byte_length": 14427,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e0a3e7039c3446582e376d5e4b8f36274551de6e059ad58d79443d44baf41539.jsonl",
       "prefix": "armor-75",
       "record_count": 6,
@@ -3590,6 +3716,7 @@
     {
       "byte_length": 36132,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/76d3bfea46d6b7e07d519eb2d441d0dff371d8ed7c42dac13d516b9b73f199fe.jsonl",
       "prefix": "armor-76",
       "record_count": 11,
@@ -3598,6 +3725,7 @@
     {
       "byte_length": 19652,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7f514b8e88038254fd6968d59fbbc42dbe71bfee05d02888a76ec9bebf5aa59e.jsonl",
       "prefix": "armor-77",
       "record_count": 11,
@@ -3606,6 +3734,7 @@
     {
       "byte_length": 19310,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cf366cbabb62f817a67ede399547081b503887b14e16c8d6ad205be15cde95c4.jsonl",
       "prefix": "armor-78",
       "record_count": 10,
@@ -3614,6 +3743,7 @@
     {
       "byte_length": 47021,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/90c03a03e1b496edfe0956cfee98fa7488db39117cfa0c3f8cca9f8fe91c1669.jsonl",
       "prefix": "armor-79",
       "record_count": 17,
@@ -3622,6 +3752,7 @@
     {
       "byte_length": 59131,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7598baab93704846cbadd579c279a4a7b214207de9020e05f59da20d084decc3.jsonl",
       "prefix": "armor-7a",
       "record_count": 21,
@@ -3630,6 +3761,7 @@
     {
       "byte_length": 51624,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/123d98e05c7ea23927e5251efedb1febbd5e6bfc8ac7ed574db508d05e768db4.jsonl",
       "prefix": "armor-7b",
       "record_count": 17,
@@ -3638,6 +3770,7 @@
     {
       "byte_length": 17012,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9c7fcd544bbf1de74d1980b48ad5a7409f5602625f37cf72f4fe287aa6a8514a.jsonl",
       "prefix": "armor-7c",
       "record_count": 11,
@@ -3646,6 +3779,7 @@
     {
       "byte_length": 40387,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/717debf0b57c747954ff4584503713c36e535cc9878f30b992e9076ef3ca7485.jsonl",
       "prefix": "armor-7d",
       "record_count": 16,
@@ -3654,6 +3788,7 @@
     {
       "byte_length": 12985,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/91f932dfdb541762c7d5b34a2f8331284f5004561d353ed83ac4f4bd6099230f.jsonl",
       "prefix": "armor-7e",
       "record_count": 7,
@@ -3662,6 +3797,7 @@
     {
       "byte_length": 35144,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ffdbe14c69a0ebacafa80cc8e8b1169078255c4f8ee2fbf000f965e90cbedab3.jsonl",
       "prefix": "armor-7f",
       "record_count": 11,
@@ -3670,6 +3806,7 @@
     {
       "byte_length": 58661,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/83c5dfb4377ca7ce2b6c7d908082082e1b61b2d9ce0c320938712509619c3f87.jsonl",
       "prefix": "armor-80",
       "record_count": 10,
@@ -3678,6 +3815,7 @@
     {
       "byte_length": 42725,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e60cd85aa9676bf367203a387faa6067bdc65539dee61c7da9d0bbb36803f2fc.jsonl",
       "prefix": "armor-81",
       "record_count": 9,
@@ -3686,6 +3824,7 @@
     {
       "byte_length": 45429,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ab499ae53462e120cf34cd25276c1fefd9a13929c54d420938b0ea49ee26808f.jsonl",
       "prefix": "armor-82",
       "record_count": 11,
@@ -3694,6 +3833,7 @@
     {
       "byte_length": 36546,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/432509d2198f1b811c9fbae340410a84b1c60a312d1d6e96da00dffbfeacd1b8.jsonl",
       "prefix": "armor-83",
       "record_count": 12,
@@ -3702,6 +3842,7 @@
     {
       "byte_length": 35099,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/42d6af0f5b185eb3e2b62de2ab2620ddd913e499e7edf63567eb3e27d38f6654.jsonl",
       "prefix": "armor-84",
       "record_count": 14,
@@ -3710,6 +3851,7 @@
     {
       "byte_length": 34721,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e9cf789956d84cd57ed95063dfc91548e07bff1fe21c0e4fb367def4a9cdcb4b.jsonl",
       "prefix": "armor-85",
       "record_count": 11,
@@ -3718,22 +3860,25 @@
     {
       "byte_length": 46306,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c67a15be2c8a20766fc5e91d0046d54ffd337dae399e762b4ecbccb69350c39a.jsonl",
       "prefix": "armor-86",
       "record_count": 17,
       "sha256": "c67a15be2c8a20766fc5e91d0046d54ffd337dae399e762b4ecbccb69350c39a"
     },
     {
-      "byte_length": 56346,
+      "byte_length": 59046,
       "class": "issue",
-      "path": "set/shard/39f15bc37d288ec967cc6be9cf63bca884c5fbe6ff00fbe93f91a4e54844c222.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/9566b9333daaf65c8e804115b265077860e5017a571b64f8ad2731879fce6ddd.jsonl",
       "prefix": "armor-87",
-      "record_count": 19,
-      "sha256": "39f15bc37d288ec967cc6be9cf63bca884c5fbe6ff00fbe93f91a4e54844c222"
+      "record_count": 20,
+      "sha256": "9566b9333daaf65c8e804115b265077860e5017a571b64f8ad2731879fce6ddd"
     },
     {
       "byte_length": 32264,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d67a0c661468dce82bea4552b635630b37b7c409ea90f9615536936b11af8717.jsonl",
       "prefix": "armor-88",
       "record_count": 12,
@@ -3742,6 +3887,7 @@
     {
       "byte_length": 17579,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/46cb5411e34b643706da6d5eed5d2c85e797ca0076439f0752b4c32e1fbcea2f.jsonl",
       "prefix": "armor-89",
       "record_count": 10,
@@ -3750,6 +3896,7 @@
     {
       "byte_length": 28585,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/1010ef12c5b3f454434c11086264474f26ec269eba42cf95be118ccaecc17b6a.jsonl",
       "prefix": "armor-8a",
       "record_count": 13,
@@ -3758,6 +3905,7 @@
     {
       "byte_length": 51579,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/29097e61772d0e2cc0a4483984c7f6140c13aecc4a0e66ec3bb14efc73c3fb40.jsonl",
       "prefix": "armor-8b",
       "record_count": 14,
@@ -3766,6 +3914,7 @@
     {
       "byte_length": 20020,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/895fd16c7d64c6e42527292c4cd2198402bc8886dc33fd415c71971f5242302f.jsonl",
       "prefix": "armor-8c",
       "record_count": 10,
@@ -3774,6 +3923,7 @@
     {
       "byte_length": 44485,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/918e91a556b5f3ca159caa8d7c95b9cbf78577a122d109acf7d2418497f8873e.jsonl",
       "prefix": "armor-8d",
       "record_count": 20,
@@ -3782,6 +3932,7 @@
     {
       "byte_length": 52499,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/53126b615446d55f6f1d47dc19fd6b903dabaec49ef73cb66ad058b549ef7302.jsonl",
       "prefix": "armor-8e",
       "record_count": 13,
@@ -3790,6 +3941,7 @@
     {
       "byte_length": 27297,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/adab81d2ae9732cb2404b830b99152a138407c47b8d375b2de90993e3b14074e.jsonl",
       "prefix": "armor-8f",
       "record_count": 13,
@@ -3798,6 +3950,7 @@
     {
       "byte_length": 49691,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/41ad36820b3c5ef17388cc6587685ce02dd7b6c9fcba6c46f931f3d72a8831cc.jsonl",
       "prefix": "armor-90",
       "record_count": 12,
@@ -3806,6 +3959,7 @@
     {
       "byte_length": 36994,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/86b207f7d1c41c95026bdf3a2cbcf53f55a73a1a06fcf083a021a31e78c44dd9.jsonl",
       "prefix": "armor-91",
       "record_count": 16,
@@ -3814,6 +3968,7 @@
     {
       "byte_length": 43204,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/1491405b694d550e055b6249222c3eadbc34a4dc2fcdfa674511908a4b189a54.jsonl",
       "prefix": "armor-92",
       "record_count": 18,
@@ -3822,6 +3977,7 @@
     {
       "byte_length": 38529,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/11b8261f0d9e02b422b083d2574933a9ee3b7fa4d0074fd15a41e915f9e8c121.jsonl",
       "prefix": "armor-93",
       "record_count": 11,
@@ -3830,6 +3986,7 @@
     {
       "byte_length": 9659,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/fd9f2e0f5bbd844dfee3828ad1653bb578754b401d5bca302e5d4f654893216e.jsonl",
       "prefix": "armor-94",
       "record_count": 7,
@@ -3838,6 +3995,7 @@
     {
       "byte_length": 22113,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/835998ecb9156f839575195f0b9201cf6a4c137ea342a529253dbc295ce2566a.jsonl",
       "prefix": "armor-95",
       "record_count": 11,
@@ -3846,6 +4004,7 @@
     {
       "byte_length": 57513,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7c89e3d817feaebf2515483a8777c8895f388d1ab595dfe3ff3ab25bfafad40e.jsonl",
       "prefix": "armor-96",
       "record_count": 17,
@@ -3854,6 +4013,7 @@
     {
       "byte_length": 31343,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/fb5946afc3f3c290088f4d034fc6ce35f4556d271e10d254016f68048238a956.jsonl",
       "prefix": "armor-97",
       "record_count": 12,
@@ -3862,6 +4022,7 @@
     {
       "byte_length": 26222,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7c5d1cceac15c7dd8746b1858a9d824a370bb4dec25dcebd0177cbbe17722a68.jsonl",
       "prefix": "armor-98",
       "record_count": 10,
@@ -3870,6 +4031,7 @@
     {
       "byte_length": 29013,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/763d2fccda56b35ef199edb71ddcad61ec3efef09f1d528bcd8bf725b6286d51.jsonl",
       "prefix": "armor-99",
       "record_count": 13,
@@ -3878,6 +4040,7 @@
     {
       "byte_length": 38428,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f8e2b27926af2055da9715cb66efc35c8bca8d4806b35ff884a42f52c01b533e.jsonl",
       "prefix": "armor-9a",
       "record_count": 14,
@@ -3886,6 +4049,7 @@
     {
       "byte_length": 20101,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4b1c9c7435a65c38cc71efbd8842f9845e0774bee2c81035fbea5c01d7c68654.jsonl",
       "prefix": "armor-9b",
       "record_count": 10,
@@ -3894,6 +4058,7 @@
     {
       "byte_length": 23668,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/fcc5e877f96a0a21c54b224f6d739c20fa69eca5867ab4185acc8e767b0d4f7c.jsonl",
       "prefix": "armor-9c",
       "record_count": 11,
@@ -3902,6 +4067,7 @@
     {
       "byte_length": 28295,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/1150b218ef6df277b986436edcf08f2aa9b2ffeaa147da77aedf1e472696baa8.jsonl",
       "prefix": "armor-9d",
       "record_count": 10,
@@ -3910,6 +4076,7 @@
     {
       "byte_length": 32739,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3a2bfcf814ffe45c6d7bc397f5b9042f46eac5a4e305e89a94f048e9f020d384.jsonl",
       "prefix": "armor-9e",
       "record_count": 12,
@@ -3918,6 +4085,7 @@
     {
       "byte_length": 22635,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8a321b24165e47017e0da488411849e154c258bcf1dc4bf2cde672d8fd27587b.jsonl",
       "prefix": "armor-9f",
       "record_count": 10,
@@ -3926,6 +4094,7 @@
     {
       "byte_length": 31445,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d590f65b305d838fbfc9081cef6ba53cd08e02a48f465daae648133bb3828960.jsonl",
       "prefix": "armor-a0",
       "record_count": 10,
@@ -3934,6 +4103,7 @@
     {
       "byte_length": 37287,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8a01ba82075e937c3c9919ae63f9d474354f304d02906bea4f05b7320c0d0c6b.jsonl",
       "prefix": "armor-a1",
       "record_count": 14,
@@ -3942,6 +4112,7 @@
     {
       "byte_length": 65561,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e7098c007982d20d6f548d04a0fcf6efe4a7d8a3b33236adffb847a1468fa146.jsonl",
       "prefix": "armor-a2",
       "record_count": 18,
@@ -3950,6 +4121,7 @@
     {
       "byte_length": 56608,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0cbc9aaed9f1d72d352e565a909e2e3a722d069419710177a9a3d02280ef9ffa.jsonl",
       "prefix": "armor-a3",
       "record_count": 17,
@@ -3958,6 +4130,7 @@
     {
       "byte_length": 48443,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3737b6b349feffb39d73bd6ff5d1e11f5338a233a87ee061ca9b033a9d383063.jsonl",
       "prefix": "armor-a4",
       "record_count": 12,
@@ -3966,6 +4139,7 @@
     {
       "byte_length": 16091,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/71b3492f25e90be39f591d28349756ab0257a29b93240e4f2fa0aa16a57945c0.jsonl",
       "prefix": "armor-a5",
       "record_count": 6,
@@ -3974,6 +4148,7 @@
     {
       "byte_length": 46395,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/259a4dfd13943614ab647ba0e8973a9155ad8364a83de96ad0b103f12b0921fc.jsonl",
       "prefix": "armor-a6",
       "record_count": 14,
@@ -3982,6 +4157,7 @@
     {
       "byte_length": 36293,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/24a619a43696d4dc12a9c7204a47ae30c7e87bf2418ec5790592f60f4a52f002.jsonl",
       "prefix": "armor-a7",
       "record_count": 10,
@@ -3990,6 +4166,7 @@
     {
       "byte_length": 38037,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7cf64a36742331aabe0145abbabb89a33a163310d0fa25b0ca638d52ceb1a5e7.jsonl",
       "prefix": "armor-a8",
       "record_count": 15,
@@ -3998,6 +4175,7 @@
     {
       "byte_length": 28239,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/49bc2f83d3879caccde6ae201df4fbc8c50db43935bc09b10181097693a761d6.jsonl",
       "prefix": "armor-a9",
       "record_count": 14,
@@ -4006,6 +4184,7 @@
     {
       "byte_length": 47372,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/d19dbca84784ae39ec204df7bcf4ff695e8b09d00cf4933bb830bf4f00eb7066.jsonl",
       "prefix": "armor-aa",
       "record_count": 17,
@@ -4014,6 +4193,7 @@
     {
       "byte_length": 27230,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e6360bda33e7844e72594c290254587362a2644b66834ecca9632d2f7a54e070.jsonl",
       "prefix": "armor-ab",
       "record_count": 8,
@@ -4022,6 +4202,7 @@
     {
       "byte_length": 32036,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cb661b956f3c2f69e1310ad25d73dec58682cda91c0650ebff3cd4ac84d9940b.jsonl",
       "prefix": "armor-ac",
       "record_count": 11,
@@ -4030,6 +4211,7 @@
     {
       "byte_length": 27879,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9ca7e8403328cd0c439b45ef9a9fba00a551044a4d1180fa306fa6c6e1b92024.jsonl",
       "prefix": "armor-ad",
       "record_count": 9,
@@ -4038,6 +4220,7 @@
     {
       "byte_length": 17061,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/632fcedabe534c57926412ce73256abadf145c4be052dc83f250f82a60ccae1a.jsonl",
       "prefix": "armor-ae",
       "record_count": 10,
@@ -4046,6 +4229,7 @@
     {
       "byte_length": 43960,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c44c868c2efee034714229b555dab502ac257373cf69d353e67c573edf75c1d8.jsonl",
       "prefix": "armor-af",
       "record_count": 14,
@@ -4054,6 +4238,7 @@
     {
       "byte_length": 25810,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ae1fa6dc7775f7b8c5478e20ca68654c01a16a217491a91c3b64396e6a0cfcd1.jsonl",
       "prefix": "armor-b0",
       "record_count": 9,
@@ -4062,6 +4247,7 @@
     {
       "byte_length": 46603,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8d5ff67ba40ba8c5743ec7b6663ef30475d04231538128de377c5439d4371248.jsonl",
       "prefix": "armor-b1",
       "record_count": 18,
@@ -4070,6 +4256,7 @@
     {
       "byte_length": 28303,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3ed836ea3bb59b44388222a1950579cf81856db7d233378a23d1ffda5fb76f30.jsonl",
       "prefix": "armor-b2",
       "record_count": 11,
@@ -4078,6 +4265,7 @@
     {
       "byte_length": 46905,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/456acd7e3e641308f69e9d6616286fadf87dd4ed82f27872de95f99f7db07488.jsonl",
       "prefix": "armor-b3",
       "record_count": 16,
@@ -4086,6 +4274,7 @@
     {
       "byte_length": 38014,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/07ce04333b6adbb3c9d82f76b7514171b1166d25f0756b9e56c797454a842533.jsonl",
       "prefix": "armor-b4",
       "record_count": 13,
@@ -4094,6 +4283,7 @@
     {
       "byte_length": 15898,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b83d57b30b5989353a1fdda93492d3b4b2d5730a34b05d524a1f1c7fb439b0d3.jsonl",
       "prefix": "armor-b5",
       "record_count": 9,
@@ -4102,6 +4292,7 @@
     {
       "byte_length": 17299,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/55a30f8092673fb3318c337ad692286c66960072c490e5cc0bcdefe959b5c3aa.jsonl",
       "prefix": "armor-b6",
       "record_count": 8,
@@ -4110,6 +4301,7 @@
     {
       "byte_length": 27259,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b5f92beef195584ab0ac2e913924e5650887b3a2052476be839f572ac09cd610.jsonl",
       "prefix": "armor-b7",
       "record_count": 12,
@@ -4118,6 +4310,7 @@
     {
       "byte_length": 27947,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4d0afb400a1df2d00f071c30ff8d2d349f6eb58459e28a4332e7f56de7fbf980.jsonl",
       "prefix": "armor-b8",
       "record_count": 8,
@@ -4126,6 +4319,7 @@
     {
       "byte_length": 24967,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/970af81f150613f8e094d9cbe923ca4f650b4268684cbf4752c3f222b6e94d27.jsonl",
       "prefix": "armor-b9",
       "record_count": 10,
@@ -4134,6 +4328,7 @@
     {
       "byte_length": 26263,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/226ea4714a5ecfb4a169556c92ee93b61c1173fea00b58d35200b9a98a356785.jsonl",
       "prefix": "armor-ba",
       "record_count": 8,
@@ -4142,6 +4337,7 @@
     {
       "byte_length": 24742,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0a070f1213f8f401dbfffc643b4de699b6b38210e22d9f22b79c3ad0ca71ccdd.jsonl",
       "prefix": "armor-bb",
       "record_count": 12,
@@ -4150,6 +4346,7 @@
     {
       "byte_length": 15531,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/db315297d6e4a1234dcf1e129682ff1c52a86d3b3d8dcfb66851f2c2eadb9ec8.jsonl",
       "prefix": "armor-bc",
       "record_count": 11,
@@ -4158,6 +4355,7 @@
     {
       "byte_length": 30292,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8a15573bf93cc7dce8b2c57032aea884e38889d53ce5042ff920a5fa8f1a6329.jsonl",
       "prefix": "armor-bd",
       "record_count": 16,
@@ -4166,6 +4364,7 @@
     {
       "byte_length": 28948,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/47d44138ec11b60b0bdf8d3482c3b5a057c18c81276792d6b8008ccb041094a8.jsonl",
       "prefix": "armor-be",
       "record_count": 13,
@@ -4174,6 +4373,7 @@
     {
       "byte_length": 41610,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ec631098845c7d199fdd61671661c8c2af325de02ca1bdaed9155eae025a2150.jsonl",
       "prefix": "armor-bf",
       "record_count": 14,
@@ -4182,6 +4382,7 @@
     {
       "byte_length": 37522,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/39134934ae34317784a2bf70fd92e382e82fc96d9fdf8ebcf017024faf0e3648.jsonl",
       "prefix": "armor-c0",
       "record_count": 16,
@@ -4190,6 +4391,7 @@
     {
       "byte_length": 24340,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0818e237a277dba7def7d3847e3b64e5e9f74173b1a85267554191d466061b26.jsonl",
       "prefix": "armor-c1",
       "record_count": 12,
@@ -4198,6 +4400,7 @@
     {
       "byte_length": 15641,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/14bece8c933967add6bfcf03cb385b776c08a07fda973e9274a0bcc215870466.jsonl",
       "prefix": "armor-c2",
       "record_count": 9,
@@ -4206,6 +4409,7 @@
     {
       "byte_length": 36730,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/e1bd893d04728b69481b94d8e8407d1f0fa78614161064e2a5af77de1f21ae54.jsonl",
       "prefix": "armor-c3",
       "record_count": 11,
@@ -4214,6 +4418,7 @@
     {
       "byte_length": 48357,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/9012c601460d232b1561cf6bee3882d35be257ab3ecc51ce20305c27964b72d9.jsonl",
       "prefix": "armor-c4",
       "record_count": 12,
@@ -4222,6 +4427,7 @@
     {
       "byte_length": 16576,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/dc807e7be8e6167df3d1920c85ff3db6f1d38bf598c15e3f1646c08c940d1de4.jsonl",
       "prefix": "armor-c5",
       "record_count": 8,
@@ -4230,6 +4436,7 @@
     {
       "byte_length": 49460,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/1fc9a5c06fb56ce83da4691896b00bb1c494263af7ec5e4f8601c733105f2545.jsonl",
       "prefix": "armor-c6",
       "record_count": 20,
@@ -4238,6 +4445,7 @@
     {
       "byte_length": 37754,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a9a104127c189e375ca7a3f4eacb9698a727492069f12c3c253d07ece7a325ed.jsonl",
       "prefix": "armor-c7",
       "record_count": 13,
@@ -4246,6 +4454,7 @@
     {
       "byte_length": 44055,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ec886844f9a91df152ef83af0db16054cfcffd53425a5de09dd4cac6a47c9f3a.jsonl",
       "prefix": "armor-c8",
       "record_count": 17,
@@ -4254,6 +4463,7 @@
     {
       "byte_length": 38859,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c772c2bc6d66d7bccd06bedc389b0492a5a023b112134ca9f98069c430a1a322.jsonl",
       "prefix": "armor-c9",
       "record_count": 12,
@@ -4262,6 +4472,7 @@
     {
       "byte_length": 16219,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/abd9f434928f81dec44555db3f0a40c0a7c8f7afb6da0a8b330e5d3e11b6bead.jsonl",
       "prefix": "armor-ca",
       "record_count": 8,
@@ -4270,6 +4481,7 @@
     {
       "byte_length": 51329,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0e1860c48d05067c7ab2c5d5652ef3025247331de86978ffb7a16eedbbdc870f.jsonl",
       "prefix": "armor-cb",
       "record_count": 18,
@@ -4278,6 +4490,7 @@
     {
       "byte_length": 18173,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7f724a52beaa075a304b16ba7e8492884ae27230121c14e950059e90c8999253.jsonl",
       "prefix": "armor-cc",
       "record_count": 14,
@@ -4286,6 +4499,7 @@
     {
       "byte_length": 45854,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b31b9a23b2e56d677e4eb133db9d33da61a6e77c22f3b9ce8f8d8c4537dbe584.jsonl",
       "prefix": "armor-cd",
       "record_count": 15,
@@ -4294,6 +4508,7 @@
     {
       "byte_length": 41834,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6d34b449468d2daf7dbbb821870e600cbdfad22a37c481c5d84e128edf0cf578.jsonl",
       "prefix": "armor-ce",
       "record_count": 11,
@@ -4302,6 +4517,7 @@
     {
       "byte_length": 53667,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/faef7eec4372106258a4ae9a4d27986b9595e7bd6f8af73c1b4c022f773f4369.jsonl",
       "prefix": "armor-cf",
       "record_count": 19,
@@ -4310,6 +4526,7 @@
     {
       "byte_length": 35509,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/74b2b04c7bec8d6944a74d517de2097718f0b438adfb240ac03b82d953cf63d7.jsonl",
       "prefix": "armor-d0",
       "record_count": 13,
@@ -4318,6 +4535,7 @@
     {
       "byte_length": 63021,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7ebcad0758d8e3a1eac1646a5abb750ddaa026bd6f53e311d38bc2c34541778c.jsonl",
       "prefix": "armor-d1",
       "record_count": 16,
@@ -4326,6 +4544,7 @@
     {
       "byte_length": 40061,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b64b8155a35825f6ef4f2b4e978d53deb7cf8e97a8aa48833a9e7e6e92d3b8d2.jsonl",
       "prefix": "armor-d2",
       "record_count": 13,
@@ -4334,6 +4553,7 @@
     {
       "byte_length": 50363,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5b49203000a05c8ca7dca1fe911dd099cf8018cd422a2aa1f186e29047902d9d.jsonl",
       "prefix": "armor-d3",
       "record_count": 14,
@@ -4342,6 +4562,7 @@
     {
       "byte_length": 16560,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ac478389630e7035a44bce9932a14a1086ceaceedfe8733c6a80042c4b8864de.jsonl",
       "prefix": "armor-d4",
       "record_count": 13,
@@ -4350,6 +4571,7 @@
     {
       "byte_length": 39182,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/22f4c696af5eaea16fb1274eaa50ce6a01c6a43c57492eba2b85383f6983ffb9.jsonl",
       "prefix": "armor-d5",
       "record_count": 16,
@@ -4358,6 +4580,7 @@
     {
       "byte_length": 43152,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7b395d20fc9ae87b4e7a3cccf88f91325f53340c6116b9b31accf1979c2224b0.jsonl",
       "prefix": "armor-d6",
       "record_count": 14,
@@ -4366,6 +4589,7 @@
     {
       "byte_length": 47937,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/62e298a84e1a73d956981ae50cad1173e572d4216e0929dc0b7357affb7fb39b.jsonl",
       "prefix": "armor-d7",
       "record_count": 18,
@@ -4374,6 +4598,7 @@
     {
       "byte_length": 32698,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/10366e0d7a7d9dd03f6352358ba76247efd13de4a3bb6ce6c22a3b5854de21ae.jsonl",
       "prefix": "armor-d8",
       "record_count": 10,
@@ -4382,6 +4607,7 @@
     {
       "byte_length": 21413,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/515e10e2c1b8c02deedf524b9dc29aa0ccba1bd413766f7332f00de99170f139.jsonl",
       "prefix": "armor-d9",
       "record_count": 9,
@@ -4390,6 +4616,7 @@
     {
       "byte_length": 51356,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/4ade0077c0289115b3f6a3981153ff8429d7a8e9034ac891f7c9713041751a9b.jsonl",
       "prefix": "armor-da",
       "record_count": 12,
@@ -4398,6 +4625,7 @@
     {
       "byte_length": 36325,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6c8650d8b85f016a3a9ca6a16880296284ec8ff8ff43cced13af7dda90ea57f0.jsonl",
       "prefix": "armor-db",
       "record_count": 14,
@@ -4406,6 +4634,7 @@
     {
       "byte_length": 24229,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/b1e1151e948b6e2fa84c2e55e114e6dc2af33ad7d50a6743f311583c42622b1e.jsonl",
       "prefix": "armor-dc",
       "record_count": 13,
@@ -4414,6 +4643,7 @@
     {
       "byte_length": 42978,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/3e5d09ad5f38fcfca410b9cdbfd59b4ee14c34e02f5cd656f9462be7fd239c4e.jsonl",
       "prefix": "armor-dd",
       "record_count": 9,
@@ -4422,6 +4652,7 @@
     {
       "byte_length": 36517,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/804fce277b068bfbb260c0a5b252a32a3e8420be470fa50742ecf1e1356330e0.jsonl",
       "prefix": "armor-de",
       "record_count": 15,
@@ -4430,6 +4661,7 @@
     {
       "byte_length": 20278,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cbf8b1d9b53b744b6599f4435493c07d51610700d3c7cb859bc3c869fcf753ba.jsonl",
       "prefix": "armor-df",
       "record_count": 12,
@@ -4438,6 +4670,7 @@
     {
       "byte_length": 17496,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/334ba5358794041110d6104d81eae1f94c71ad6519c899f6520ca6a00baa4b26.jsonl",
       "prefix": "armor-e0",
       "record_count": 9,
@@ -4446,6 +4679,7 @@
     {
       "byte_length": 27073,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a97521226637c23e54e6a29f5144da8d320555850c4887d3476028683544135a.jsonl",
       "prefix": "armor-e1",
       "record_count": 14,
@@ -4454,6 +4688,7 @@
     {
       "byte_length": 46444,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a0c3096766693a6be63905e8cbbbf2a494ee54420f3bf938cf3aa1c36892d637.jsonl",
       "prefix": "armor-e2",
       "record_count": 16,
@@ -4462,6 +4697,7 @@
     {
       "byte_length": 50721,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/609bd74c2e2f11d6ea9bed9eef62900923514e06f02a824f075ae232eb31793f.jsonl",
       "prefix": "armor-e3",
       "record_count": 13,
@@ -4470,6 +4706,7 @@
     {
       "byte_length": 39584,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/96dc369bb2c6fe56026b24aeeb74dac9af4db15e7f490728968af662b84c1c1a.jsonl",
       "prefix": "armor-e4",
       "record_count": 8,
@@ -4478,6 +4715,7 @@
     {
       "byte_length": 17198,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f096066af0a4e7b51e6c856a3182671cc5c988d5490fe27667c4d4e3d1aca3c3.jsonl",
       "prefix": "armor-e5",
       "record_count": 10,
@@ -4486,6 +4724,7 @@
     {
       "byte_length": 35408,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a37f0c5aa51667430921b957a8662f73d1f7021c1f2d000981eca1e02c1570e3.jsonl",
       "prefix": "armor-e6",
       "record_count": 16,
@@ -4494,6 +4733,7 @@
     {
       "byte_length": 37124,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/baf972cc1efc8051bf6627774d2ce0c563102f6ae425ee025c2eaa8ffb59ec0f.jsonl",
       "prefix": "armor-e7",
       "record_count": 10,
@@ -4502,6 +4742,7 @@
     {
       "byte_length": 26487,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/6a44fd677b160671c73df440c2f7e1550c83cb987ac90af787937b6ea6ecb5e4.jsonl",
       "prefix": "armor-e8",
       "record_count": 11,
@@ -4510,6 +4751,7 @@
     {
       "byte_length": 18415,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/ff7e93ea626f1b95def36d2d2d0217805a0449fdc7131931cef818bf0d459654.jsonl",
       "prefix": "armor-e9",
       "record_count": 10,
@@ -4518,6 +4760,7 @@
     {
       "byte_length": 20677,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0114d147a532b7eeae5663b81c400a7b0060be53c9ea5ee06cb2ab35bb5a35bb.jsonl",
       "prefix": "armor-ea",
       "record_count": 10,
@@ -4526,6 +4769,7 @@
     {
       "byte_length": 54254,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a2d61046e99821c665d4f4bc9724e4a4174f435bee9bc54137263b837412dc23.jsonl",
       "prefix": "armor-eb",
       "record_count": 9,
@@ -4534,6 +4778,7 @@
     {
       "byte_length": 34720,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/09373f9aec07e5adebc77d0a4750b1b06997d0136f9b05087d528f597f02b4d8.jsonl",
       "prefix": "armor-ec",
       "record_count": 12,
@@ -4542,6 +4787,7 @@
     {
       "byte_length": 41870,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/a9b420072d389f1fdbd7164623109de47bfdf0453e53f65609f8c6c250a451d0.jsonl",
       "prefix": "armor-ed",
       "record_count": 11,
@@ -4550,6 +4796,7 @@
     {
       "byte_length": 24970,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f2810ad768683a5299aa9293e6e7e031b0a8d1c7546aea0169148f086de120c4.jsonl",
       "prefix": "armor-ee",
       "record_count": 12,
@@ -4558,6 +4805,7 @@
     {
       "byte_length": 26384,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/7ecc4e8e7525e03950b5e438a477470f58247a17bf2f702872cc746f5adaf031.jsonl",
       "prefix": "armor-ef",
       "record_count": 14,
@@ -4566,6 +4814,7 @@
     {
       "byte_length": 26075,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2f18cda6a06a3e6dce2a88f027029dfe3efb85a6a3344467954839ba3de9f9af.jsonl",
       "prefix": "armor-f0",
       "record_count": 10,
@@ -4574,6 +4823,7 @@
     {
       "byte_length": 34852,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/c712065f25633cf8fd79a6cee6cbbda9e64c46b18809323f28ac199e0a856ce0.jsonl",
       "prefix": "armor-f1",
       "record_count": 11,
@@ -4582,6 +4832,7 @@
     {
       "byte_length": 22295,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/826fa4351b5dc43656388a88ab02ab01aec8553b44afdfa9e7989309ab5afddc.jsonl",
       "prefix": "armor-f2",
       "record_count": 12,
@@ -4590,6 +4841,7 @@
     {
       "byte_length": 22052,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/0b5662e2cc33e9b9bf0fe8b70c9a8b3550d9b110ddf8a1834cb8e456ae62c75a.jsonl",
       "prefix": "armor-f3",
       "record_count": 13,
@@ -4598,6 +4850,7 @@
     {
       "byte_length": 24534,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/5f79259245cb1168ffe0f3a26fc122ebf1816c0ccc33ec6aeec042bdacd73859.jsonl",
       "prefix": "armor-f4",
       "record_count": 11,
@@ -4606,6 +4859,7 @@
     {
       "byte_length": 22176,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8ee3e45f76b1419b4a89ee0548441888baeb72986f5d4d64197552131799a419.jsonl",
       "prefix": "armor-f5",
       "record_count": 10,
@@ -4614,6 +4868,7 @@
     {
       "byte_length": 28126,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/2a422843a7d1103d083b582aae79cdadfa6ed949a985f2b8e3d6b74067ebac5f.jsonl",
       "prefix": "armor-f6",
       "record_count": 13,
@@ -4622,6 +4877,7 @@
     {
       "byte_length": 29995,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/8f390e0dd33d9c590c61acacc3b9f063dd266b97e04bc5f713fddf1c5831906d.jsonl",
       "prefix": "armor-f7",
       "record_count": 16,
@@ -4630,6 +4886,7 @@
     {
       "byte_length": 21642,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/973f88fdc0d596cc5317bc3b18fb3b80d81e637df8a63bc000899095700292a9.jsonl",
       "prefix": "armor-f8",
       "record_count": 8,
@@ -4638,6 +4895,7 @@
     {
       "byte_length": 41721,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/962dc7858f7ddb7f9af49d1a9672eb0b092c4c922d3c5b1d2a5bab0d50500cfc.jsonl",
       "prefix": "armor-f9",
       "record_count": 10,
@@ -4646,6 +4904,7 @@
     {
       "byte_length": 33121,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cfcf9cc717b6955a319eb769ecf00b07611ab7160e77299b21a9c4a9a1a511d5.jsonl",
       "prefix": "armor-fa",
       "record_count": 14,
@@ -4654,6 +4913,7 @@
     {
       "byte_length": 46012,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/f94d89c493c0ea0000ac17e8b11a147e4dd274ef098e5a2cadba6f56006d6603.jsonl",
       "prefix": "armor-fb",
       "record_count": 19,
@@ -4662,6 +4922,7 @@
     {
       "byte_length": 19150,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/651081544409b95a6818a123c727d06a238647b74e627d17d737e74a4482cd0c.jsonl",
       "prefix": "armor-fc",
       "record_count": 11,
@@ -4670,6 +4931,7 @@
     {
       "byte_length": 62376,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/16756e7f3e7594a7bc72d3576fa920a88bf6494675968fa88e5a981ea488e336.jsonl",
       "prefix": "armor-fd",
       "record_count": 9,
@@ -4678,6 +4940,7 @@
     {
       "byte_length": 46827,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cbb84016adcf1b8c9bdae0b5907904df7370a26d59b35a24654e12966e943538.jsonl",
       "prefix": "armor-fe",
       "record_count": 16,
@@ -4686,6 +4949,7 @@
     {
       "byte_length": 18921,
       "class": "issue",
+      "has_oversize_records": false,
       "path": "set/shard/cf11af33e862ec61d6c4bba95b498b02b7ac587b9d7a6f6c3de7b30dd6269fd8.jsonl",
       "prefix": "armor-ff",
       "record_count": 10,
@@ -4694,30 +4958,34 @@
     {
       "byte_length": 645,
       "class": "provenance_receipt",
+      "has_oversize_records": false,
       "path": "set/shard/99ce199f08ed53441ccfd9328b3041dd79b159b1d6ee97271c23cc6b1d094cfa.jsonl",
       "prefix": "",
       "record_count": 1,
       "sha256": "99ce199f08ed53441ccfd9328b3041dd79b159b1d6ee97271c23cc6b1d094cfa"
     },
     {
-      "byte_length": 47659,
+      "byte_length": 48315,
       "class": "attempt_outcome",
-      "path": "set/shard/ecf72bf2aa5828854e91c31eb9ceb760e8a1ad419d314293eb43632fc9e8104f.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/97daf8278a5377c69a7de9810189c3c27d3edc93cbbbb143c12eff49c8966ba6.jsonl",
       "prefix": "ao-0",
-      "record_count": 70,
-      "sha256": "ecf72bf2aa5828854e91c31eb9ceb760e8a1ad419d314293eb43632fc9e8104f"
+      "record_count": 71,
+      "sha256": "97daf8278a5377c69a7de9810189c3c27d3edc93cbbbb143c12eff49c8966ba6"
     },
     {
-      "byte_length": 45618,
+      "byte_length": 46274,
       "class": "attempt_outcome",
-      "path": "set/shard/6e7e9b51bd0a1d4858ac947c2e1da48e58e73f3df24fe2550ac50f77330c38e5.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/0d08e18293ba203ea3f5cd76554373087a5a4b96704d10c721d412a084b08c1c.jsonl",
       "prefix": "ao-1",
-      "record_count": 67,
-      "sha256": "6e7e9b51bd0a1d4858ac947c2e1da48e58e73f3df24fe2550ac50f77330c38e5"
+      "record_count": 68,
+      "sha256": "0d08e18293ba203ea3f5cd76554373087a5a4b96704d10c721d412a084b08c1c"
     },
     {
       "byte_length": 35109,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/2d2a1698885e55f4d1f92fbe1ce14d8df7515de06df3e63b45d9dc1bd8dcf028.jsonl",
       "prefix": "ao-2",
       "record_count": 52,
@@ -4726,6 +4994,7 @@
     {
       "byte_length": 40983,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/b781e997f5f1a5b58df8c1985ef3292d149782e00e456e6b8f36af91184ed9d0.jsonl",
       "prefix": "ao-3",
       "record_count": 60,
@@ -4734,54 +5003,61 @@
     {
       "byte_length": 45947,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/4cca72f0168a5f80641f84e65cbd9d8a62dce4380ea977cb781d84dee5bd47fb.jsonl",
       "prefix": "ao-4",
       "record_count": 68,
       "sha256": "4cca72f0168a5f80641f84e65cbd9d8a62dce4380ea977cb781d84dee5bd47fb"
     },
     {
-      "byte_length": 39984,
+      "byte_length": 41270,
       "class": "attempt_outcome",
-      "path": "set/shard/150aaa1b8434062db08a2a731c9510925ae669bf61abf6b2fdf6934b643232c4.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/bc2bc861c4da4c28f6b7dfcf93e377abf486caa638888393724bff20a0d64b74.jsonl",
       "prefix": "ao-5",
-      "record_count": 60,
-      "sha256": "150aaa1b8434062db08a2a731c9510925ae669bf61abf6b2fdf6934b643232c4"
+      "record_count": 62,
+      "sha256": "bc2bc861c4da4c28f6b7dfcf93e377abf486caa638888393724bff20a0d64b74"
     },
     {
       "byte_length": 41870,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/35e8bfc125e36488d98093c7d770914d213269cf5e0095fcce9b3747b0018537.jsonl",
       "prefix": "ao-6",
       "record_count": 62,
       "sha256": "35e8bfc125e36488d98093c7d770914d213269cf5e0095fcce9b3747b0018537"
     },
     {
-      "byte_length": 35932,
+      "byte_length": 36588,
       "class": "attempt_outcome",
-      "path": "set/shard/9b57f5e95d1e00917f83ee385dc348174294e559bef7b33a8b47e94059a045d2.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/2fac34ef4c807a483d1121b65b1d4e389a6042f0b14f15337457084c538e6a56.jsonl",
       "prefix": "ao-7",
-      "record_count": 53,
-      "sha256": "9b57f5e95d1e00917f83ee385dc348174294e559bef7b33a8b47e94059a045d2"
+      "record_count": 54,
+      "sha256": "2fac34ef4c807a483d1121b65b1d4e389a6042f0b14f15337457084c538e6a56"
     },
     {
       "byte_length": 33562,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/2cab2b717096de66f13d62bb76d17c3e816f3d276b69a917216910307ec0255e.jsonl",
       "prefix": "ao-8",
       "record_count": 50,
       "sha256": "2cab2b717096de66f13d62bb76d17c3e816f3d276b69a917216910307ec0255e"
     },
     {
-      "byte_length": 43360,
+      "byte_length": 44016,
       "class": "attempt_outcome",
-      "path": "set/shard/6a32d4d08891867a62309d1275c218a5baa7777ad06139459c98160b1108a605.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/281c03e122725742e834c28b2aa728af762c26c64caae2c6b9f01418e0ee6e22.jsonl",
       "prefix": "ao-9",
-      "record_count": 64,
-      "sha256": "6a32d4d08891867a62309d1275c218a5baa7777ad06139459c98160b1108a605"
+      "record_count": 65,
+      "sha256": "281c03e122725742e834c28b2aa728af762c26c64caae2c6b9f01418e0ee6e22"
     },
     {
       "byte_length": 31292,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/0967b7df2c99fa0636bfbf8d3cd3046f01b110a5457e767d2abee6a0e0ca00eb.jsonl",
       "prefix": "ao-a",
       "record_count": 46,
@@ -4790,38 +5066,43 @@
     {
       "byte_length": 38899,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/f5e0dc2c5a2d973a6b4eb7aa2d37ec29717096248e610e1a5f120dee95d9cf1b.jsonl",
       "prefix": "ao-b",
       "record_count": 58,
       "sha256": "f5e0dc2c5a2d973a6b4eb7aa2d37ec29717096248e610e1a5f120dee95d9cf1b"
     },
     {
-      "byte_length": 37354,
+      "byte_length": 38009,
       "class": "attempt_outcome",
-      "path": "set/shard/526051c0a0d1ef996bdfdc8bb8e509dde369bd0e9ad211109bcd3380de792be7.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/759c01aecd535f76e7cdd341b75e70bf84622a589169a1aa57d89eb413a83989.jsonl",
       "prefix": "ao-c",
-      "record_count": 56,
-      "sha256": "526051c0a0d1ef996bdfdc8bb8e509dde369bd0e9ad211109bcd3380de792be7"
+      "record_count": 57,
+      "sha256": "759c01aecd535f76e7cdd341b75e70bf84622a589169a1aa57d89eb413a83989"
     },
     {
       "byte_length": 33152,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/2c6ed943662e980e60ae8f05ff85cdf22a970ec0b85b2eeaca8cfb35934c3397.jsonl",
       "prefix": "ao-d",
       "record_count": 49,
       "sha256": "2c6ed943662e980e60ae8f05ff85cdf22a970ec0b85b2eeaca8cfb35934c3397"
     },
     {
-      "byte_length": 43664,
+      "byte_length": 44320,
       "class": "attempt_outcome",
-      "path": "set/shard/9078320767511e27b59cd3a8aa29e955bad2e8066e6844f2d7777d620179a0be.jsonl",
+      "has_oversize_records": false,
+      "path": "set/shard/76f12eb6211a725f5b8ddcc9dd855fe8ca47c04d1f72b60af142dbfa5f070909.jsonl",
       "prefix": "ao-e",
-      "record_count": 65,
-      "sha256": "9078320767511e27b59cd3a8aa29e955bad2e8066e6844f2d7777d620179a0be"
+      "record_count": 66,
+      "sha256": "76f12eb6211a725f5b8ddcc9dd855fe8ca47c04d1f72b60af142dbfa5f070909"
     },
     {
       "byte_length": 34122,
       "class": "attempt_outcome",
+      "has_oversize_records": false,
       "path": "set/shard/8f49ca8ae91f3ba7529fca46a172a1ca89e3f9cc303f39ac8974067eb0d49883.jsonl",
       "prefix": "ao-f",
       "record_count": 50,
@@ -4830,17 +5111,19 @@
     {
       "byte_length": 11493,
       "class": "redaction",
+      "has_oversize_records": false,
       "path": "set/shard/3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d.jsonl",
       "prefix": "",
       "record_count": 14,
       "sha256": "3968996a99f850bca7ab07a49517a9a4dc92c27c01c09d619a4e26df08e0439d"
     }
   ],
-  "snapshot_sequence": 18611,
+  "snapshot_sequence": 18675,
   "store_uuid": "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
   "tail": {
-    "byte_length": 31317,
-    "event_count": 93,
+    "byte_length": 55746,
+    "event_count": 157,
+    "has_oversize_records": false,
     "origin_range": {
       "first": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
@@ -4848,15 +5131,15 @@
       ],
       "last": [
         "1ec5437a-c14e-d7d3-8159-dcdbcaf9725e",
-        18611
+        18675
       ]
     },
-    "path": "set/tail.jsonl",
+    "path": "set/seg/fb04a6bc8ff83fcd8c0dbd5e9b922a09372010e79eba22d95ca6955c6c4b7094.jsonl",
     "sequence_range": [
       18519,
-      18611
+      18675
     ],
-    "sha256": "579c2402a03d7f3c4c76e1f14285682307308d05bdbb69e00e808cb34eef329e"
+    "sha256": "fb04a6bc8ff83fcd8c0dbd5e9b922a09372010e79eba22d95ca6955c6c4b7094"
   },
-  "total_record_count": 22642
+  "total_record_count": 22716
 }
