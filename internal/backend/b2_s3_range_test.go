@@ -167,3 +167,45 @@ func TestB2BackendDirectS3GetRangeRejectsTruncatedBody(t *testing.T) {
 		t.Fatalf("error = %v, want a length mismatch", err)
 	}
 }
+
+func TestB2BackendGetRangeVersionPinsS3FileID(t *testing.T) {
+	object := []byte("old-version-ciphertext")
+	var requests atomic.Int64
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests.Add(1)
+		if got := r.URL.Query().Get("versionId"); got != "older-file-id" {
+			t.Errorf("versionId = %q, want older-file-id", got)
+		}
+		start, end := testRange(t, r)
+		w.Header().Set("Content-Range", fmt.Sprintf("bytes %d-%d/%d", start, end, len(object)))
+		w.Header().Set("x-amz-version-id", "older-file-id")
+		w.WriteHeader(http.StatusPartialContent)
+		_, _ = w.Write(object[start : end+1])
+	}))
+	defer server.Close()
+	b := newDirectS3TestBackend(t, server.URL, 8, 2)
+	body, err := b.GetRangeVersion(context.Background(), "bucket", "key", "older-file-id", 4, 8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := io.ReadAll(body)
+	body.Close()
+	if err != nil || !bytes.Equal(got, object[4:12]) || requests.Load() != 1 {
+		t.Fatalf("versioned range = %q, err=%v, requests=%d", got, err, requests.Load())
+	}
+}
+
+func TestB2BackendGetRangeVersionRejectsWrongFileID(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Range", "bytes 0-3/4")
+		w.Header().Set("x-amz-version-id", "different-file-id")
+		w.WriteHeader(http.StatusPartialContent)
+		_, _ = w.Write([]byte("data"))
+	}))
+	defer server.Close()
+	b := newDirectS3TestBackend(t, server.URL, 4, 1)
+	if body, err := b.GetRangeVersion(context.Background(), "bucket", "key", "older-file-id", 0, 4); err == nil {
+		body.Close()
+		t.Fatal("mismatched version response was accepted")
+	}
+}

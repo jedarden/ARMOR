@@ -263,6 +263,7 @@ substitute for a DR drill against the published image and its escrow package.
 | `-mek-env` | Allow the `ARMOR_MEK` environment fallback when no MEK flag is set (default true) |
 | `-escrow` | Escrow JSON file: MEK, ring, and B2 credentials in one package |
 | `-input` | The object: a `b2://bucket/key` URL or a local file path |
+| `-b2-version-id` | Read one immutable B2 file ID for a single-PUT object; metadata HEAD and all ciphertext ranges use that version, with direct B2 S3 reads. Historical multipart versions are refused until their matching sidecar generation can be selected |
 | `-bucket` | Bucket when `-input` names only a key; defaults from `ARMOR_BUCKET` |
 | `-b2-bucket` | Deprecated alias for `-bucket` |
 | `-region` | B2 region; defaults from `ARMOR_B2_REGION` |
@@ -287,6 +288,8 @@ substitute for a DR drill against the published image and its escrow package.
   `ARMOR_B2_ACCESS_KEY_ID`, `ARMOR_B2_SECRET_ACCESS_KEY` (optional
   `ARMOR_CF_DOMAIN`) — or an `-escrow` file, which exports them. Access and
   secret keys have no command-line flags on purpose.
+  `ARMOR_MEK_RING` supplies retired MEKs from the environment when `-mek-ring`
+  is absent, so a recovery process need not put ring material in argv.
 - **Outputs:** the plaintext on stdout, or to `-output` (created mode 0644).
   Verbose diagnostics go to stderr.
 - **Exit codes:** 0 decrypted and integrity-checked; 1 on any failure — MEK or

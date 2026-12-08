@@ -410,6 +410,38 @@ func (b *B2Backend) GetRange(ctx context.Context, bucket, key string, offset, le
 	return body, err
 }
 
+// GetRangeVersion reads an immutable B2 version directly by its S3 version ID.
+// It is used by offline recovery, where HEAD and every ciphertext range must
+// refer to the same historical version even if the key has since changed.
+func (b *B2Backend) GetRangeVersion(ctx context.Context, bucket, key, versionID string, offset, length int64) (io.ReadCloser, error) {
+	if versionID == "" || offset < 0 || length < 0 {
+		return nil, fmt.Errorf("invalid versioned range")
+	}
+	if length == 0 {
+		return io.NopCloser(bytes.NewReader(nil)), nil
+	}
+	buffer, err := b.acquireReadBuffer(ctx, length)
+	if err != nil {
+		return nil, err
+	}
+	timeout := b.readTimeout
+	if timeout <= 0 {
+		timeout = defaultReadTimeout
+	}
+	readCtx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	rangeHeader := fmt.Sprintf("bytes=%d-%d", offset, offset+length-1)
+	err = b.doWithRetry(readCtx, func() error {
+		_, fetchErr := b.fetchRangeVersion(readCtx, bucket, key, versionID, rangeHeader, offset, length, buffer)
+		return fetchErr
+	})
+	if err != nil {
+		buffer.release()
+		return nil, err
+	}
+	return &singleBufferReader{buffer: buffer}, nil
+}
+
 // GetRangeWithHeaders retrieves a byte range using bounded pipelined ranged
 // requests and returns the first response's relevant headers. It falls back to
 // direct S3 API requests when cfDomain is empty (e.g. CF CDN unavailable).
@@ -771,9 +803,12 @@ func (b *B2Backend) fetchRangeVersion(ctx context.Context, bucket, key, versionI
 		Range:     aws.String(rangeHeader),
 	})
 	if err != nil {
-		return nil, fmt.Errorf("direct S3 range request for version %s after stale Cloudflare copy failed: %w", versionID, err)
+		return nil, fmt.Errorf("direct S3 range request for version %s failed: %w", versionID, err)
 	}
 	defer resp.Body.Close()
+	if got := aws.ToString(resp.VersionId); got != "" && got != versionID {
+		return nil, fmt.Errorf("direct S3 range response version mismatch: requested %s, received %s", versionID, got)
+	}
 	if err := checkContentRange(aws.ToString(resp.ContentRange), offset, length); err != nil {
 		return nil, fmt.Errorf("direct S3 range response for version %s: %w", versionID, err)
 	}
@@ -1050,6 +1085,9 @@ func (b *B2Backend) HeadVersion(ctx context.Context, bucket, key, versionID stri
 	if err != nil {
 		return nil, err
 	}
+	if got := aws.ToString(resp.VersionId); got != "" && got != versionID {
+		return nil, fmt.Errorf("versioned HEAD response mismatch: requested %s, received %s", versionID, got)
+	}
 
 	info := &ObjectInfo{
 		Key:          key,
@@ -1059,6 +1097,7 @@ func (b *B2Backend) HeadVersion(ctx context.Context, bucket, key, versionID stri
 		ETag:         aws.ToString(resp.ETag),
 		LastModified: aws.ToTime(resp.LastModified),
 		Metadata:     fromS3Metadata(resp.Metadata),
+		VersionID:    aws.ToString(resp.VersionId),
 	}
 
 	// Check if this is an ARMOR-encrypted object

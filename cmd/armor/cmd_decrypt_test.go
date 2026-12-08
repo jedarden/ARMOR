@@ -323,6 +323,32 @@ type fakeB2Backend struct {
 	objects map[string]*fakeB2Object
 }
 
+type fakeVersionedB2Backend struct {
+	*fakeB2Backend
+	versionID string
+	older     *fakeB2Object
+	heads     int
+	ranges    int
+}
+
+func (f *fakeVersionedB2Backend) HeadVersion(_ context.Context, _, key, versionID string) (*backend.ObjectInfo, error) {
+	if versionID != f.versionID || f.older == nil {
+		return nil, fmt.Errorf("version not found")
+	}
+	f.heads++
+	return &backend.ObjectInfo{Key: key, Size: int64(len(f.older.body)),
+		StoredSize: int64(len(f.older.body)), Metadata: f.older.metadata,
+		IsARMOREncrypted: true}, nil
+}
+
+func (f *fakeVersionedB2Backend) GetRangeVersion(_ context.Context, _, _, versionID string, offset, length int64) (io.ReadCloser, error) {
+	if versionID != f.versionID || offset < 0 || length < 0 || offset+length > int64(len(f.older.body)) {
+		return nil, fmt.Errorf("versioned range not found")
+	}
+	f.ranges++
+	return io.NopCloser(bytes.NewReader(f.older.body[offset : offset+length])), nil
+}
+
 func (f *fakeB2Backend) Head(_ context.Context, _, key string) (*backend.ObjectInfo, error) {
 	obj, ok := f.objects[key]
 	if !ok {
@@ -431,6 +457,16 @@ func TestDecryptB2Multipart(t *testing.T) {
 	if !bytes.Equal(decrypted, plaintext) {
 		t.Fatalf("B2 multipart plaintext mismatch: got %d bytes, want %d", len(decrypted), len(plaintext))
 	}
+	versioned := &fakeVersionedB2Backend{
+		fakeB2Backend: &fakeB2Backend{objects: objects}, versionID: "old-multipart-id", older: objects[key],
+	}
+	previous := b2BackendFactory
+	b2BackendFactory = func(context.Context) (backend.Backend, error) { return versioned, nil }
+	defer func() { b2BackendFactory = previous }()
+	src.VersionID = "old-multipart-id"
+	if _, err := decryptB2(context.Background(), src, mek, nil, ""); err == nil || !strings.Contains(err.Error(), "generation-matched sidecar") {
+		t.Fatalf("historical multipart must fail closed, got %v", err)
+	}
 }
 
 // TestDecryptB2MultipartCorrupted asserts the B2 multipart path still detects
@@ -533,6 +569,29 @@ func TestDecryptB2SinglePUT(t *testing.T) {
 
 	if !bytes.Equal(decrypted, plaintext) {
 		t.Fatalf("B2 single-PUT plaintext mismatch: got %q, want %q", decrypted, plaintext)
+	}
+
+	// The current key now names a different generation. An exact-version read
+	// must use the older generation for both metadata and every body range.
+	older := objects[key]
+	objects[key] = &fakeB2Object{body: []byte("new generation"), metadata: map[string]string{}}
+	versioned := &fakeVersionedB2Backend{
+		fakeB2Backend: &fakeB2Backend{objects: objects}, versionID: "old-file-id", older: older,
+	}
+	previous := b2BackendFactory
+	b2BackendFactory = func(context.Context) (backend.Backend, error) { return versioned, nil }
+	defer func() { b2BackendFactory = previous }()
+	src.VersionID = "old-file-id"
+	decrypted, err = decryptB2(context.Background(), src, mek, nil, "")
+	if err != nil || !bytes.Equal(decrypted, plaintext) {
+		t.Fatalf("exact-version decrypt: bytes=%d error=%v", len(decrypted), err)
+	}
+	if versioned.heads != 1 || versioned.ranges < 2 {
+		t.Fatalf("versioned reads: heads=%d ranges=%d, want one HEAD and all ciphertext ranges", versioned.heads, versioned.ranges)
+	}
+	src.VersionID = "missing-file-id"
+	if _, err := decryptB2(context.Background(), src, mek, nil, ""); err == nil {
+		t.Fatal("missing version ID was accepted")
 	}
 }
 
@@ -1405,6 +1464,23 @@ func TestDecryptV3B2SinglePUT(t *testing.T) {
 	// Verify plaintext matches
 	if !bytes.Equal(decrypted, plaintext) {
 		t.Errorf("B2 v3 single-PUT plaintext mismatch: got %d bytes, want %d", len(decrypted), len(plaintext))
+	}
+
+	older := objects[key]
+	objects[key] = &fakeB2Object{body: []byte("new generation"), metadata: map[string]string{}}
+	versioned := &fakeVersionedB2Backend{
+		fakeB2Backend: &fakeB2Backend{objects: objects}, versionID: "old-v3-file-id", older: older,
+	}
+	previous := b2BackendFactory
+	b2BackendFactory = func(context.Context) (backend.Backend, error) { return versioned, nil }
+	defer func() { b2BackendFactory = previous }()
+	src.VersionID = "old-v3-file-id"
+	decrypted, err = decryptB2(context.Background(), src, mek, nil, "")
+	if err != nil || !bytes.Equal(decrypted, plaintext) {
+		t.Fatalf("exact-version v3 decrypt: bytes=%d error=%v", len(decrypted), err)
+	}
+	if versioned.heads != 1 || versioned.ranges < 3 {
+		t.Fatalf("versioned v3 reads: heads=%d ranges=%d", versioned.heads, versioned.ranges)
 	}
 }
 

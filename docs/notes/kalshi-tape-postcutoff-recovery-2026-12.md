@@ -1,6 +1,8 @@
 # kalshi-tape post-cutoff recovery copy (armor-c8a934be)
 
-Status: executed 2026-12-07. Operator decision recorded 2026-12-07 on the
+Status: latest-version first pass started 2026-12-07; historical-version pass
+prepared in source but not yet deployed. Final delta follows the recorder stop.
+Operator decision recorded 2026-12-07 on the
 kalshi-tape research bead (`kalshita-57dd1b44`, separate repository): RECOVER
 the kalshi-tape object versions uploaded at or after the 2026-11-17 trust
 cutoff, LABELED UNTRUSTED, rather than dropping them. The migration bead
@@ -34,8 +36,9 @@ change that bead's acceptance.
 
 ## Eligibility rule
 
-Every object version with B2 `uploadTimestamp >= 2026-11-17T00:00:00Z`
-(cutoff ms 1794873600000) whose version is still the key's latest, under the
+The first in-cluster copier selects object versions with B2
+`uploadTimestamp >= 2026-11-17T00:00:00Z` (cutoff ms 1794873600000)
+whose version is still the key's latest, under the
 recorder data prefixes (`backfill/`, `backfill-parquet/`, `discovery/`,
 `external/`, `iad-kalshi/`, `parquet/`, `raw/`). Excluded and recorded, never
 silently dropped: post-cutoff uploads superseded by a newer version
@@ -45,11 +48,42 @@ under `.armor/` (ARMOR's own canary/bookkeeping), and `vps-backups/`
 (present in the bucket, not recorder data).
 
 Snapshot at walk time 2026-12-07T23:22:44Z: 11007 post-cutoff versions in the
-bucket, of which 7780 eligible (40,218,691,932 B ciphertext):
+bucket, of which 7780 latest uploads (40,218,691,932 B ciphertext):
 `parquet/` 3929 (21.5 GB), `raw/` 3846 (18.7 GB), `discovery/` 5 (3 KB).
 `iad-kalshi/` and both `backfill*` prefixes have zero post-cutoff versions.
 The recorder was still writing at snapshot time (newest upload 2 minutes
 before the walk ended); Spot stop for its cluster is 2026-12-08 23:00Z.
+
+## Historical uploads behind overwritten keys
+
+The operator's every-version boundary also includes post-cutoff uploads that
+the latest-key S3 reader cannot address. The same snapshot has 22 such uploads
+(236,875,272 B ciphertext): eight under `raw/` (48,959,600 B, including an
+earlier `ws.jsonl.gz` generation) and fourteen under `external/` (187,915,672
+B). The 13 superseded hide markers and one latest hide marker have no body;
+the first copier records them as exclusions. All 22 historical uploads expose
+single-PUT ARMOR metadata. Their file IDs must be preserved under separate
+destination keys, since writing them to `<original key>` would overwrite the
+first copier's latest plaintext.
+
+Run `scripts/kalshi-tape-version-recovery.py` in a GitOps-managed migration pod
+with the version-capable `armor` binary and the existing B2, QUARANTINE, and
+legacy-MEK ExternalSecret references. It walks B2 versions read-only, selects
+superseded post-cutoff uploads, uses `armor decrypt -b2-version-id`, and copies
+each version to
+`quarantine/kal-post-20261117/_versions/<B2 fileId>/<original key>` through
+the no-delete tenant. The script keeps plaintext in memory, then full-downloads
+every destination object for SHA-256 and length equality. It writes
+`_recovery-manifest/manifest-superseded-versions.jsonl` and a matching summary,
+with every row labeled `untrusted`. ESO delivers credentials into the pod
+environment; they are never printed or written to local files or argv. The
+codinghome OpenBao read identity is denied the legacy MEK by policy, so this
+pass must run in-cluster under those references.
+
+Re-run this version pass after the recorder's final write alongside the
+first copier's final delta pass. Reconcile the two manifests against a fresh
+B2 version walk; the latest and superseded upload sets must be disjoint and
+together equal all post-cutoff upload versions under the selected data prefixes.
 
 ## The delta pass (still owed)
 
@@ -64,7 +98,8 @@ then prune-and-recreate the `armor-kalq-state` PVC through declarative-config
 with its `prune: true` policy, re-add it — this is the only sanctioned way to
 clear its contents; `kubectl delete` is prohibited) — then flip replicas back
 to 1. The same script re-walks: already-copied keys re-verify, new keys copy,
-and the summary re-reconciles against a fresh snapshot. The B2 key must NOT
+and the summary re-reconciles against a fresh snapshot. Re-run the historical
+version pass above after that snapshot too. The B2 key must NOT
 be revoked before that pass.
 
 ## Old-bucket safety

@@ -32,6 +32,7 @@ func init() {
 	decryptFlags.BoolVar(&mekEnvFallback, "mek-env", true, "Fallback to ARMOR_MEK env var if flags not set")
 	decryptFlags.StringVar(&escrowFile, "escrow", "", "Path to escrow JSON file containing MEK and B2 credentials (self-contained recovery)")
 	decryptFlags.StringVar(&inputFlag, "input", "", "Input: B2 URL (b2://bucket/key) or local file path")
+	decryptFlags.StringVar(&b2VersionIDFlag, "b2-version-id", "", "Read this exact B2 version ID (single-PUT objects only)")
 	decryptFlags.StringVar(&b2BucketFlag, "bucket", envFlagDefault("ARMOR_BUCKET"), "Bucket (alternative to a b2:// URL)")
 	decryptFlags.StringVar(&b2BucketFlag, "b2-bucket", envFlagDefault("ARMOR_BUCKET"), "DEPRECATED alias of -bucket")
 	decryptFlags.StringVar(&b2RegionFlag, "region", envFlagDefault("ARMOR_B2_REGION"), "B2 region")
@@ -71,10 +72,11 @@ var (
 	escrowFile     string // path to escrow JSON file containing MEK + B2 credentials
 
 	// Input sources
-	inputFlag      string
-	b2BucketFlag   string
-	b2KeyID        string
-	wrappedDEKFlag string
+	inputFlag       string
+	b2VersionIDFlag string
+	b2BucketFlag    string
+	b2KeyID         string
+	wrappedDEKFlag  string
 
 	// B2 backend configuration (for break-glass recovery)
 	b2RegionFlag   string
@@ -127,13 +129,17 @@ func decrypt(fs *flag.FlagSet) {
 			fmt.Fprintf(os.Stderr, "Error loading MEK: %v\n", err)
 			os.Exit(1)
 		}
-		// Parse ring from flag if provided
-		if mekRingFlag != "" {
-			ringKeys, err = parseMEKRing(mekRingFlag)
-			if err != nil {
-				fmt.Fprintf(os.Stderr, "Error parsing MEK ring: %v\n", err)
-				os.Exit(1)
-			}
+		// A ring supplied by the environment keeps key material out of argv and
+		// files during unattended recovery. An explicit flag takes precedence.
+		ringSpec := mekRingFlag
+		if ringSpec != "" {
+			ringKeys, err = parseMEKRing(ringSpec)
+		} else if ringSpec = os.Getenv("ARMOR_MEK_RING"); ringSpec != "" {
+			ringKeys, _, err = mekring.Parse(ringSpec)
+		}
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error parsing MEK ring: %v\n", err)
+			os.Exit(1)
 		}
 	}
 
@@ -142,6 +148,13 @@ func decrypt(fs *flag.FlagSet) {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)
+	}
+	if b2VersionIDFlag != "" {
+		if src.Type != "b2" {
+			fmt.Fprintln(os.Stderr, "Error: -b2-version-id requires a B2 input")
+			os.Exit(1)
+		}
+		src.VersionID = b2VersionIDFlag
 	}
 
 	// Decrypt
@@ -371,6 +384,7 @@ type inputSource struct {
 	Type       string // "local" or "b2"
 	Path       string // Local file path or B2 key
 	Bucket     string // B2 bucket (for B2 type)
+	VersionID  string // exact B2 version, empty for latest
 	WrappedDEK []byte // Wrapped DEK (nil for B2, required for local)
 }
 
@@ -961,6 +975,35 @@ func decryptV3MultipartPerPart(encryptedData []byte, sidecar *backend.HMACTableS
 // reader that assumes every object has the envelope layout fails on every
 // multipart object: it decodes a header from raw ciphertext and dies on
 // "invalid ARMOR magic".
+type versionedRangeReader interface {
+	GetRangeVersion(context.Context, string, string, string, int64, int64) (io.ReadCloser, error)
+}
+
+// exactVersionBackend binds the selected ciphertext object's HEAD and ranges
+// to one B2 file ID. Other keys keep their normal behavior; historical
+// multipart decryption is rejected before any sidecar lookup.
+type exactVersionBackend struct {
+	backend.Backend
+	reader    versionedRangeReader
+	bucket    string
+	key       string
+	versionID string
+}
+
+func (b *exactVersionBackend) Head(ctx context.Context, bucket, key string) (*backend.ObjectInfo, error) {
+	if bucket == b.bucket && key == b.key {
+		return b.HeadVersion(ctx, bucket, key, b.versionID)
+	}
+	return b.Backend.Head(ctx, bucket, key)
+}
+
+func (b *exactVersionBackend) GetRange(ctx context.Context, bucket, key string, offset, length int64) (io.ReadCloser, error) {
+	if bucket == b.bucket && key == b.key {
+		return b.reader.GetRangeVersion(ctx, bucket, key, b.versionID, offset, length)
+	}
+	return b.Backend.GetRange(ctx, bucket, key, offset, length)
+}
+
 func decryptB2(ctx context.Context, src *inputSource, mek []byte, ringKeys []crypto.RingKeyEntry, keyID string) ([]byte, error) {
 	if decryptVerboseFlag {
 		fmt.Fprintf(os.Stderr, "Reading from B2: %s/%s\n", src.Bucket, src.Path)
@@ -971,6 +1014,14 @@ func decryptB2(ctx context.Context, src *inputSource, mek []byte, ringKeys []cry
 	b2Backend, err := b2BackendFactory(ctx)
 	if err != nil {
 		return nil, err
+	}
+	if src.VersionID != "" {
+		versioned, ok := b2Backend.(versionedRangeReader)
+		if !ok {
+			return nil, errors.New("B2 backend cannot read an exact version")
+		}
+		b2Backend = &exactVersionBackend{Backend: b2Backend, reader: versioned,
+			bucket: src.Bucket, key: src.Path, versionID: src.VersionID}
 	}
 
 	// Head object to get metadata
@@ -1068,6 +1119,9 @@ func decryptB2(ctx context.Context, src *inputSource, mek []byte, ringKeys []cry
 
 	// Dispatch on the ADR-003 multipart marker.
 	isMultipart := info.Metadata["x-amz-meta-armor-multipart"] == "true"
+	if src.VersionID != "" && isMultipart {
+		return nil, errors.New("exact-version decrypt of multipart objects requires generation-matched sidecar metadata")
+	}
 
 	var (
 		encryptedData []byte
@@ -1083,7 +1137,11 @@ func decryptB2(ctx context.Context, src *inputSource, mek []byte, ringKeys []cry
 		}
 		encryptedData, hmacTable, iv, sidecarV3, err = readB2MultipartCiphertext(ctx, b2Backend, src, armorMeta)
 	} else {
-		encryptedData, hmacTable, iv, header, blockTable, err = readB2EnvelopeCiphertext(ctx, b2Backend, src, armorMeta, info.Size)
+		storedSize := info.StoredSize
+		if storedSize == 0 {
+			storedSize = info.Size // test backends predating StoredSize
+		}
+		encryptedData, hmacTable, iv, header, blockTable, err = readB2EnvelopeCiphertext(ctx, b2Backend, src, armorMeta, storedSize)
 	}
 	if err != nil {
 		return nil, err
