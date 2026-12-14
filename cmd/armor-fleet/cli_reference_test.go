@@ -287,10 +287,7 @@ func fleetBinary(t *testing.T) string {
 // appended last.
 func fleetReferenceEnv(t *testing.T, overrides ...string) []string {
 	t.Helper()
-	env := make([]string, 0, len(os.Environ())+len(overrides))
-	for _, kv := range os.Environ() {
-		env = append(env, kv)
-	}
+	env := append([]string(nil), os.Environ()...)
 	return append(env, overrides...)
 }
 
