@@ -4,7 +4,7 @@
 # The cross-binary package builds the real armor, restore-verifier, and
 # armor-fleet executables and runs a table-driven matrix derived from the
 # reference pages, including `armor check --json` probe records, the
-# missing-SEAM-token failure classification, the shared -mek-ring grammar,
+# direct admin-Service polling behavior, the shared -mek-ring grammar,
 # and the argv rejection of the credential-value flags.  The command-package
 # tests remain in this gate because they add the deeper HTTP, shutdown, and
 # secret-safety checks for each companion binary.
@@ -21,8 +21,8 @@ cd "$(cd "$(dirname "$0")/.." && pwd)"
 GO="${GO:-go}"
 status=0
 
-echo "+ $GO test -count=1 -short ./tests/cli-contract -run 'TestFleetMissingTokenIsOperationalFailure|TestDocumentedOutputEnvironmentAndSafetyContract'"
-if ! "$GO" test -count=1 -short ./tests/cli-contract -run 'TestFleetMissingTokenIsOperationalFailure|TestDocumentedOutputEnvironmentAndSafetyContract'; then
+echo "+ $GO test -count=1 -short ./tests/cli-contract -run 'TestDocumentedExitContract|TestDocumentedOutputEnvironmentAndSafetyContract'"
+if ! "$GO" test -count=1 -short ./tests/cli-contract -run 'TestDocumentedExitContract|TestDocumentedOutputEnvironmentAndSafetyContract'; then
 	status=1
 	echo "FAILED: focused machine-readable and companion exit contracts" >&2
 fi
