@@ -160,9 +160,14 @@ func TestLoadTargetsValidation(t *testing.T) {
 
 func TestFleetMonitorTargetBaseURL(t *testing.T) {
 	monitor := NewFleetMonitor(nil, 1)
-	target := Target{Namespace: "armor", Service: "armor", AdminPort: 9001}
+	target := Target{
+		Cluster:   "display-only-cluster",
+		Namespace: "target-namespace",
+		Service:   "armor-admin",
+		AdminPort: 4321,
+	}
 
-	want := "http://armor.armor.svc.cluster.local:9001"
+	want := "http://armor-admin.target-namespace.svc.cluster.local:4321"
 	if got := monitor.targetBaseURL(target); got != want {
 		t.Fatalf("targetBaseURL() = %q, want %q", got, want)
 	}
