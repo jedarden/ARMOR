@@ -5,8 +5,9 @@
 # armor-fleet executables and runs a table-driven matrix derived from the
 # reference pages, including `armor check --json` probe records, the
 # direct admin-Service polling behavior, the shared -mek-ring grammar,
-# and the argv rejection of the credential-value flags.  The command-package
-# tests remain in this gate because they add the deeper HTTP, shutdown, and
+# and the argv rejection of the credential-value flags. The fleet docs leg
+# pins one console per cluster, optional cluster labels, and Service DNS.
+# Command-package tests remain in this gate because they add deeper HTTP, shutdown, and
 # secret-safety checks for each companion binary.
 #
 # Every leg runs with -short: this gate is a definition-of-done --fast leg
@@ -45,10 +46,16 @@ if ! "$GO" test -count=1 -short ./cmd/armor -run 'TestConfigCommandContract|Test
 	echo "FAILED: armor config validate/show contract" >&2
 fi
 
-echo "+ $GO test -count=1 -short ./tests/cli-contract -run 'TestSecretFlagsAreRejectedNamingEnvVars|TestFlagVocabularyIsUniform'"
-if ! "$GO" test -count=1 -short ./tests/cli-contract -run 'TestSecretFlagsAreRejectedNamingEnvVars|TestFlagVocabularyIsUniform'; then
+echo "+ $GO test -count=1 -short ./tests/cli-contract -run 'TestRejectedCredentialFlags|TestFlagVocabularyIsUniform'"
+if ! "$GO" test -count=1 -short ./tests/cli-contract -run 'TestRejectedCredentialFlags|TestFlagVocabularyIsUniform'; then
 	status=1
 	echo "FAILED: secret-flag rejection and flag-vocabulary contracts" >&2
+fi
+
+echo "+ $GO test -count=1 -short ./cmd/armor-fleet -run TestFleetOperatorDocsDirectServiceContract"
+if ! "$GO" test -count=1 -short ./cmd/armor-fleet -run TestFleetOperatorDocsDirectServiceContract; then
+	status=1
+	echo "FAILED: fleet operator direct-Service documentation contract" >&2
 fi
 
 echo "+ $GO test -count=1 -short ./internal/mekring"

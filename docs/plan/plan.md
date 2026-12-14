@@ -1269,7 +1269,8 @@ Decisions: `cmd/armor-fleet` polls each target's `/version`, `/armor/canary`
 and `/metrics` through the target's cluster-local admin Service
 (`http://<service>.<namespace>.svc.cluster.local:<admin_port>/...`) on a 60 s
 loop, serves `/fleet.json` and a single-page HTML view; targets come from a
-mounted YAML with an optional cluster display field; CI builds it as
+mounted YAML containing only that cluster's targets, with an optional
+`cluster` display field that does not affect routing; CI builds it as
 `ronaldraygun/armor-fleet:<VERSION>` next to the other two images; it is
 deployed one console per cluster and exposed on the cluster's existing
 operator route. No bearer token is sent. Integration into

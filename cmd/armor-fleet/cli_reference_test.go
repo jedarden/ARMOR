@@ -157,6 +157,40 @@ func TestFleetCLIReferenceFlagsMatchRegistry(t *testing.T) {
 	}
 }
 
+// TestFleetOperatorDocsDirectServiceContract keeps the operator entry points
+// aligned with the direct-polling topology. A contradictory deployment line
+// would otherwise survive the flag and HTTP behavior tests.
+func TestFleetOperatorDocsDirectServiceContract(t *testing.T) {
+	docsDir := filepath.Dir(fleetReferencePath(t))
+	for _, tc := range []struct {
+		file string
+		want []string
+	}{
+		{"fleet-console.md", []string{"one console per cluster", "optional", "svc.cluster.local", "-seam-token", "rejected"}},
+		{"companion-cli-reference.md", []string{"one console per Kubernetes cluster", "optional", "svc.cluster.local", "-seam-token", "REJECTED"}},
+		{"README.md", []string{"One console per Kubernetes cluster", "cluster-local admin Services"}},
+		{"plan/plan.md", []string{"one console per cluster", "svc.cluster.local", "optional"}},
+	} {
+		t.Run(tc.file, func(t *testing.T) {
+			raw, err := os.ReadFile(filepath.Join(docsDir, tc.file))
+			if err != nil {
+				t.Fatal(err)
+			}
+			doc := string(raw)
+			for _, want := range tc.want {
+				if !strings.Contains(doc, want) {
+					t.Errorf("%s is missing %q", tc.file, want)
+				}
+			}
+			for _, stale := range []string{"SEAM_TOKEN", "single console instance (not per cluster)"} {
+				if strings.Contains(doc, stale) {
+					t.Errorf("%s retains stale instruction %q", tc.file, stale)
+				}
+			}
+		})
+	}
+}
+
 // TestFleetCLIReferenceEnvVarNamesExist checks any environment variables the
 // armor-fleet section names against the implementation. The current console
 // has no environment-variable configuration, so an empty set is valid.
@@ -319,7 +353,6 @@ func fleetSmokeTargets(t *testing.T) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "targets.yaml")
 	const content = `- name: console-smoke-target
-  cluster: smoke-cluster
   namespace: smoke-ns
   service: armor
   admin_port: 9001

@@ -1,10 +1,10 @@
 # ARMOR Fleet Console
 
 The fleet console (`cmd/armor-fleet`) is a single-binary web page that
-aggregates the live health of every ARMOR instance in the fleet on one
-screen. It is read-only end to end: it polls each instance's admin API
-through the in-cluster Kubernetes Service and offers no way to mutate
-anything.
+shows the live health of the configured ARMOR instances in its Kubernetes
+cluster. Run one console per cluster, with a targets file containing only
+that cluster's instances. It polls each instance's admin API through its
+cluster-local Service and offers no way to mutate anything.
 
 ## What the console shows
 
@@ -41,7 +41,7 @@ The console reads a targets YAML file listing the ARMOR instances to
 monitor:
 
 ```yaml
-- name: rs-manager
+- name: armor
   cluster: rs-manager # optional display label
   namespace: armor
   service: armor
@@ -52,8 +52,9 @@ monitor:
 instance's admin Service (9001 is the ARMOR admin listener convention, where
 `/version`, `/armor/canary`, and `/metrics` live). `cluster` is optional
 metadata for grouping and display; it is not used for routing. The console
-must run in the same Kubernetes cluster as the targets so the Service DNS
-names resolve. `cmd/armor-fleet/test_targets.yaml` is a shape template —
+must run in the same Kubernetes cluster as its targets so the Service DNS
+names resolve. Use a separate targets file for each cluster.
+`cmd/armor-fleet/test_targets.yaml` is a shape template —
 derive real targets from the live inventory
 (`python3 scripts/find-armor-deployments.py <declarative-config>`), not
 from that file.
@@ -74,7 +75,7 @@ never issues anything but GET.
 ## Running it
 
 ```
-armor-fleet -targets <file> [-listen <addr>] [-interval <seconds>] [-seam-token <token>]
+armor-fleet -targets <cluster-targets.yaml> [-listen <addr>] [-interval <seconds>]
 ```
 
 | Flag | Default | Meaning |
@@ -85,7 +86,8 @@ armor-fleet -targets <file> [-listen <addr>] [-interval <seconds>] [-seam-token 
 | `-seam-token` | rejected | Compatibility flag; direct Service polling does not use a bearer token |
 
 The targets file is required; no credential is required. Supplying the
-deprecated `-seam-token` flag exits with a usage error. `make build` produces
+deprecated `-seam-token` flag exits with a usage error, including when its
+value is empty. `make build` produces
 `bin/armor-fleet`.
 
 ## Deploying the image
@@ -107,11 +109,10 @@ observe with.
   `latest` visible in a registry is a stale leftover, not something CI
   pushed.
 - Deployment manifests live in `jedarden/declarative-config` like every
-  other ARMOR surface: a small Deployment (the console is a static binary
-  on a `scratch` base) and the targets file as a ConfigMap. As of 2026-09-26 no fleet
-  console Deployment exists in declarative-config; the image is published
-  every release and the console runs wherever an operator starts it. Add
-  the manifest there (not here) to stand one up, and let ArgoCD sync it.
+  other ARMOR surface. For each cluster, use one small Deployment (the
+  console is a static binary on a `scratch` base) and a ConfigMap containing
+  only that cluster's targets. Commit desired state there and let ArgoCD
+  sync it.
 
 ## Reaching it and authentication
 

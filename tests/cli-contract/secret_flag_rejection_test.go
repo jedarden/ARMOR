@@ -7,13 +7,11 @@ import (
 	"testing"
 )
 
-// TestSecretFlagsAreRejectedNamingEnvVars pins the secrets-by-reference rule
-// for the companion CLIs (armor-b1e3a56b): a credential VALUE passed as a
-// flag lands in argv, ps, and session transcripts, so the flags that
-// historically accepted one are rejected with a diagnostic naming the
-// environment variable that carries it instead. The rejection must not echo
-// the offending value.
-func TestSecretFlagsAreRejectedNamingEnvVars(t *testing.T) {
+// TestRejectedCredentialFlags pins the companion CLI contract: the verifier
+// directs operators to environment variables for its credentials, while the
+// fleet console polls directly and has no replacement for its legacy token.
+// Rejection must not echo the offending value.
+func TestRejectedCredentialFlags(t *testing.T) {
 	bins := builtBinaries(t)
 
 	t.Run("armor-fleet -seam-token is rejected because polling is direct", func(t *testing.T) {
@@ -29,8 +27,8 @@ func TestSecretFlagsAreRejectedNamingEnvVars(t *testing.T) {
 		}
 		const token = "seam-token-value-4rejection"
 		res := runBinary(t, bins["armor-fleet"], cleanEnv(), "-targets", targets, "-seam-token", token)
-		if res.exitCode == 0 {
-			t.Errorf("armor-fleet accepted -seam-token: exit = 0, want a rejection\n%s", res.combined())
+		if res.exitCode != 2 {
+			t.Errorf("armor-fleet -seam-token: exit = %d, want usage error 2\n%s", res.exitCode, res.combined())
 		}
 		for _, want := range []string{"-seam-token", "without a bearer token"} {
 			if !strings.Contains(res.stderr, want) {

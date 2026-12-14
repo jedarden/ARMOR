@@ -57,10 +57,10 @@ beside this reference when planning a rollout.
   comma-separated `fingerprint:key` entries (16-hex fingerprint : 64-hex
   MEK) or an `@file` holding the same list.
 - **Credential values never come from argv.** A secret on a command line
-  lands in shell history, `ps`, and session transcripts, so the flags that
-  historically accepted one (`restore-verifier -mek` and
-  `-b2-secret-key`, `armor-fleet -seam-token`) are rejected with a
-  diagnostic naming the environment variable to set instead.
+  lands in shell history, `ps`, and session transcripts. The verifier rejects
+  `-mek` and `-b2-secret-key` and names the environment variable to set.
+  The fleet console rejects `-seam-token` because direct Service polling
+  needs no token or replacement environment variable.
 
 Exit-code conventions used by both binaries:
 
@@ -252,9 +252,10 @@ Positional arguments are ignored (see Shared behavior).
 
 ### Deployment behavior
 
-- Runs as a single console instance (not per cluster): one Deployment, one
-  targets file derived from the live fleet inventory, private pinned-semver
-  image. The ops detail lives in [Fleet Console](fleet-console.md).
+- Run one console Deployment per Kubernetes cluster, with a targets file
+  containing only that cluster's instances and a private pinned-semver
+  image. Derive each targets file from the live deployment inventory. The
+  ops detail lives in [Fleet Console](fleet-console.md).
 - Polling starts before the listener binds, so the first `/fleet.json` fetch
   already has data. Later polls replace per-target state atomically;
   `/fleet.json` always answers, even while every target is unreachable.
