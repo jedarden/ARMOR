@@ -22,7 +22,7 @@ import (
 // module dies on the bare "react" specifier while the page still renders,
 // which is exactly how the console's placeholder "wiring" shipped unnoticed.
 func TestFleetPageAgentationWiring(t *testing.T) {
-	s := NewServer(NewFleetMonitor(nil, "", 0), "127.0.0.1:0")
+	s := NewServer(NewFleetMonitor(nil, 0), "127.0.0.1:0")
 	ts := httptest.NewServer(s.handler())
 	defer ts.Close()
 
@@ -66,7 +66,7 @@ func TestFleetPageAgentationWiring(t *testing.T) {
 // vendored toolbar module from the real route table — not the console.log
 // placeholder the console shipped with originally.
 func TestFleetAgentationModuleEndpoint(t *testing.T) {
-	s := NewServer(NewFleetMonitor(nil, "", 0), "127.0.0.1:0")
+	s := NewServer(NewFleetMonitor(nil, 0), "127.0.0.1:0")
 	ts := httptest.NewServer(s.handler())
 	defer ts.Close()
 
@@ -102,7 +102,7 @@ func TestFleetAgentationMountsInBrowser(t *testing.T) {
 		t.Skip("browser smoke runs without -short; see scripts/verify-agentation-mount.sh")
 	}
 
-	s := NewServer(NewFleetMonitor(nil, "", 0), "127.0.0.1:0")
+	s := NewServer(NewFleetMonitor(nil, 0), "127.0.0.1:0")
 	ts := httptest.NewServer(s.handler())
 	defer ts.Close()
 

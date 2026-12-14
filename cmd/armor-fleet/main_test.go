@@ -82,15 +82,14 @@ func TestLoadTargetsValidation(t *testing.T) {
 			errContains: "name is required",
 		},
 		{
-			name: "missing cluster",
+			name: "cluster is optional",
 			yamlContent: `
 - name: test-armor
   namespace: test-ns
   service: armor-test
   admin_port: 9001
 `,
-			wantErr:     true,
-			errContains: "cluster is required",
+			wantErr: false,
 		},
 		{
 			name: "missing namespace",
@@ -126,7 +125,7 @@ func TestLoadTargetsValidation(t *testing.T) {
 			errContains: "admin_port is required",
 		},
 		{
-			name: "empty file",
+			name:        "empty file",
 			yamlContent: ``,
 			wantErr:     true,
 			errContains: "no targets found",
@@ -159,13 +158,22 @@ func TestLoadTargetsValidation(t *testing.T) {
 	}
 }
 
-// TestFleetMonitor tests the fleet monitor with a mock SEAM server.
+func TestFleetMonitorTargetBaseURL(t *testing.T) {
+	monitor := NewFleetMonitor(nil, 1)
+	target := Target{Namespace: "armor", Service: "armor", AdminPort: 9001}
+
+	want := "http://armor.armor.svc.cluster.local:9001"
+	if got := monitor.targetBaseURL(target); got != want {
+		t.Fatalf("targetBaseURL() = %q, want %q", got, want)
+	}
+}
+
+// TestFleetMonitor tests the fleet monitor with a local ARMOR admin server.
 func TestFleetMonitor(t *testing.T) {
-	// Create a mock SEAM server
-	seamServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Verify authorization header
-		auth := r.Header.Get("Authorization")
-		if auth != "Bearer test-token" {
+	// Create a local admin server and ensure direct polling carries no token.
+	adminServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if auth := r.Header.Get("Authorization"); auth != "" {
+			t.Errorf("unexpected Authorization header %q", auth)
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
@@ -181,8 +189,8 @@ func TestFleetMonitor(t *testing.T) {
 		} else if strings.HasSuffix(path, "/armor/canary") {
 			w.Header().Set("Content-Type", "application/json")
 			json.NewEncoder(w).Encode(map[string]interface{}{
-				"healthy":         true,
-				"message":         "All canaries OK",
+				"healthy":          true,
+				"message":          "All canaries OK",
 				"multipart_canary": true,
 			})
 		} else if strings.HasSuffix(path, "/metrics") {
@@ -203,7 +211,7 @@ armor_restore_verifier_successes_total 42
 			w.WriteHeader(http.StatusNotFound)
 		}
 	}))
-	defer seamServer.Close()
+	defer adminServer.Close()
 
 	// Create target pointing to mock server
 	target := Target{
@@ -215,11 +223,11 @@ armor_restore_verifier_successes_total 42
 	}
 
 	// Create monitor with short poll interval for testing
-	monitor := NewFleetMonitor([]Target{target}, "test-token", 1)
+	monitor := NewFleetMonitor([]Target{target}, 1)
 
-	// Override the client and baseURL to use the mock server
-	monitor.client = seamServer.Client()
-	monitor.baseURL = seamServer.URL + "/k8s/%s/api/v1/namespaces/%s/services/%s:%d/proxy"
+	// Override the client and baseURL to use the local admin server.
+	monitor.client = adminServer.Client()
+	monitor.baseURL = adminServer.URL
 
 	// Manually trigger a poll to avoid waiting for the ticker
 	ctx := context.Background()
@@ -257,11 +265,11 @@ armor_restore_verifier_successes_total 42
 
 // TestFleetMonitorUnreachable tests the fleet monitor with an unreachable target.
 func TestFleetMonitorUnreachable(t *testing.T) {
-	// Create a mock SEAM server that returns errors
-	seamServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	// Create a mock admin server that returns errors.
+	adminServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusServiceUnavailable)
 	}))
-	defer seamServer.Close()
+	defer adminServer.Close()
 
 	target := Target{
 		Name:      "unreachable-armor",
@@ -271,8 +279,9 @@ func TestFleetMonitorUnreachable(t *testing.T) {
 		AdminPort: 9001,
 	}
 
-	monitor := NewFleetMonitor([]Target{target}, "test-token", 1)
-	monitor.client = seamServer.Client()
+	monitor := NewFleetMonitor([]Target{target}, 1)
+	monitor.client = adminServer.Client()
+	monitor.baseURL = adminServer.URL
 
 	ctx := context.Background()
 	status := monitor.pollTarget(ctx, target)
@@ -297,20 +306,20 @@ func TestServer(t *testing.T) {
 		AdminPort: 9001,
 	}
 
-	monitor := NewFleetMonitor([]Target{target}, "test-token", 1)
+	monitor := NewFleetMonitor([]Target{target}, 1)
 	monitor.mu.Lock()
 	monitor.status[target.Name] = &TargetStatus{
-		Name:             target.Name,
-		Cluster:          target.Cluster,
-		Namespace:        target.Namespace,
-		Service:          target.Service,
-		Version:          "0.1.1906",
-		CanaryHealthy:    true,
-		CanaryMessage:    "All OK",
-		MultipartCanary:  true,
-		ErrorRate:        0.0,
-		LastSeen:         time.Now(),
-		Reachable:        true,
+		Name:            target.Name,
+		Cluster:         target.Cluster,
+		Namespace:       target.Namespace,
+		Service:         target.Service,
+		Version:         "0.1.1906",
+		CanaryHealthy:   true,
+		CanaryMessage:   "All OK",
+		MultipartCanary: true,
+		ErrorRate:       0.0,
+		LastSeen:        time.Now(),
+		Reachable:       true,
 		RestoreVerifierGauges: map[string]string{
 			"last_success_seconds": "1724927400.0",
 		},
@@ -404,38 +413,38 @@ func TestServer(t *testing.T) {
 // TestMetricParsing tests the Prometheus metric parsing logic.
 func TestMetricParsing(t *testing.T) {
 	tests := []struct {
-		name     string
-		line     string
-		wantName string
-		wantVal  string
+		name      string
+		line      string
+		wantName  string
+		wantVal   string
 		wantFloat float64
 	}{
 		{
-			name:     "simple counter",
-			line:     "armor_errors_total 42.0",
-			wantName: "",
-			wantVal:  "",
+			name:      "simple counter",
+			line:      "armor_errors_total 42.0",
+			wantName:  "",
+			wantVal:   "",
 			wantFloat: 42.0,
 		},
 		{
-			name:     "counter with labels",
-			line:     "armor_errors_total{bucket=\"test\"} 5.0",
-			wantName: "",
-			wantVal:  "",
+			name:      "counter with labels",
+			line:      "armor_errors_total{bucket=\"test\"} 5.0",
+			wantName:  "",
+			wantVal:   "",
 			wantFloat: 5.0,
 		},
 		{
-			name:     "restore verifier gauge",
-			line:     "armor_restore_verifier_last_success_seconds 1724927400.0",
-			wantName: "last_success_seconds",
-			wantVal:  "1724927400.0",
+			name:      "restore verifier gauge",
+			line:      "armor_restore_verifier_last_success_seconds 1724927400.0",
+			wantName:  "last_success_seconds",
+			wantVal:   "1724927400.0",
 			wantFloat: 0,
 		},
 		{
-			name:     "restore verifier gauge with labels",
-			line:     "armor_restore_verifier_successes_total{bucket=\"test\"} 100",
-			wantName: "successes_total",
-			wantVal:  "100",
+			name:      "restore verifier gauge with labels",
+			line:      "armor_restore_verifier_successes_total{bucket=\"test\"} 100",
+			wantName:  "successes_total",
+			wantVal:   "100",
 			wantFloat: 0,
 		},
 	}

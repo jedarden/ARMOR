@@ -16,32 +16,31 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promauto"
 )
 
-// FleetMonitor polls ARMOR instances through SEAM and aggregates status.
+// FleetMonitor polls ARMOR admin Services and aggregates status.
 type FleetMonitor struct {
 	targets      []Target
-	seamToken    string
 	pollInterval int
 	mu           sync.RWMutex
 	status       map[string]*TargetStatus
 	client       *http.Client
-	baseURL      string // Base URL template for SEAM proxy, configurable for testing
+	baseURL      string // Optional base URL override for testing.
 }
 
 // TargetStatus represents the status of a single ARMOR instance.
 type TargetStatus struct {
-	Name             string            `json:"name"`
-	Cluster          string            `json:"cluster"`
-	Namespace        string            `json:"namespace"`
-	Service          string            `json:"service"`
-	Version          string            `json:"version"`
-	CanaryHealthy    bool              `json:"canary_healthy"`
-	CanaryMessage    string            `json:"canary_message"`
-	MultipartCanary  bool              `json:"multipart_canary"`
+	Name                  string            `json:"name"`
+	Cluster               string            `json:"cluster"`
+	Namespace             string            `json:"namespace"`
+	Service               string            `json:"service"`
+	Version               string            `json:"version"`
+	CanaryHealthy         bool              `json:"canary_healthy"`
+	CanaryMessage         string            `json:"canary_message"`
+	MultipartCanary       bool              `json:"multipart_canary"`
 	RestoreVerifierGauges map[string]string `json:"restore_verifier_gauges,omitempty"`
-	ErrorRate        float64           `json:"error_rate"`
-	LastSeen         time.Time         `json:"last_seen"`
-	Reachable        bool              `json:"reachable"`
-	Error            string            `json:"error,omitempty"`
+	ErrorRate             float64           `json:"error_rate"`
+	LastSeen              time.Time         `json:"last_seen"`
+	Reachable             bool              `json:"reachable"`
+	Error                 string            `json:"error,omitempty"`
 }
 
 // Prometheus metrics
@@ -57,16 +56,14 @@ var (
 )
 
 // NewFleetMonitor creates a new fleet monitor.
-func NewFleetMonitor(targets []Target, seamToken string, pollInterval int) *FleetMonitor {
+func NewFleetMonitor(targets []Target, pollInterval int) *FleetMonitor {
 	return &FleetMonitor{
 		targets:      targets,
-		seamToken:    seamToken,
 		pollInterval: pollInterval,
 		status:       make(map[string]*TargetStatus),
 		client: &http.Client{
 			Timeout: 10 * time.Second,
 		},
-		baseURL: "https://seam-rs-manager.tail1b1987.ts.net/k8s/%s/api/v1/namespaces/%s/services/%s:%d/proxy",
 	}
 }
 
@@ -131,9 +128,7 @@ func (fm *FleetMonitor) pollTarget(ctx context.Context, target Target) *TargetSt
 		LastSeen:  time.Now(),
 	}
 
-	// Build SEAM proxy base URL
-	baseURL := fmt.Sprintf(fm.baseURL,
-		target.Cluster, target.Namespace, target.Service, target.AdminPort)
+	baseURL := fm.targetBaseURL(target)
 
 	// Poll /version
 	if err := fm.pollVersion(ctx, baseURL, status); err != nil {
@@ -160,6 +155,13 @@ func (fm *FleetMonitor) pollTarget(ctx context.Context, target Target) *TargetSt
 	return status
 }
 
+func (fm *FleetMonitor) targetBaseURL(target Target) string {
+	if fm.baseURL != "" {
+		return strings.TrimRight(fm.baseURL, "/")
+	}
+	return fmt.Sprintf("http://%s.%s.svc.cluster.local:%d", target.Service, target.Namespace, target.AdminPort)
+}
+
 // pollVersion fetches version information.
 func (fm *FleetMonitor) pollVersion(ctx context.Context, baseURL string, status *TargetStatus) error {
 	url := baseURL + "/version"
@@ -167,8 +169,6 @@ func (fm *FleetMonitor) pollVersion(ctx context.Context, baseURL string, status 
 	if err != nil {
 		return err
 	}
-	req.Header.Set("Authorization", "Bearer "+fm.seamToken)
-
 	resp, err := fm.client.Do(req)
 	if err != nil {
 		return err
@@ -197,8 +197,6 @@ func (fm *FleetMonitor) pollCanary(ctx context.Context, baseURL string, status *
 	if err != nil {
 		return err
 	}
-	req.Header.Set("Authorization", "Bearer "+fm.seamToken)
-
 	resp, err := fm.client.Do(req)
 	if err != nil {
 		return err
@@ -231,8 +229,6 @@ func (fm *FleetMonitor) pollMetrics(ctx context.Context, baseURL string, status 
 	if err != nil {
 		return err
 	}
-	req.Header.Set("Authorization", "Bearer "+fm.seamToken)
-
 	resp, err := fm.client.Do(req)
 	if err != nil {
 		return err
@@ -319,4 +315,3 @@ func parseGaugeMetric(line string) (name, value string) {
 	value = parts[len(parts)-1]
 	return name, value
 }
-

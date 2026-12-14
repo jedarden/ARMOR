@@ -20,9 +20,9 @@ registry, every environment variable named here is read by the
 implementation, and the binaries themselves are built and exercised for the
 documented version, help, usage-error, startup-validation, HTTP-surface, and
 graceful-shutdown behaviors. The secret-safety tests plant distinctive
-credential values (the verifier's B2 secret key, MEK, and MEK-ring entries;
-the console's SEAM token), drive the documented validation and failed-poll
-paths, and pin that the binaries never echo a credential value into their
+credential values (the verifier's B2 secret key, MEK, and MEK-ring entries),
+drive the documented validation and failed-poll paths, and pin that the
+binaries never echo a credential value into their
 logs or served JSON — so this page cannot silently drift from the code.
 
 ## Release status and known limitations
@@ -199,26 +199,27 @@ Positional arguments are ignored (see Shared behavior).
 
 The fleet console: a single-binary web page that aggregates the live health
 of every configured ARMOR instance — version, canary status, error counter,
-restore-verifier gauges — by polling each instance's admin API through
-SEAM's read-only Kubernetes proxy. It is read-only end to end; what the
-page shows and how it complements the drift checker are the
+restore-verifier gauges — by polling each instance's admin API through its
+cluster-local Kubernetes Service. It is read-only end to end; what the page
+shows and how it complements the drift checker are the
 [Fleet Console](fleet-console.md) page.
 
 ### Flags
 
 | Flag | Meaning |
 |------|---------|
-| `-targets` | Required. Path to the targets YAML file: a list of `name`, `cluster`, `namespace`, `service`, `admin_port` entries, every field required — name labels the card, the rest locate the instance's admin Service through SEAM. A file that is unreadable, unparseable, empty, or has an entry missing a field is a startup failure |
+| `-targets` | Required. Path to the targets YAML file: a list of `name`, optional `cluster`, `namespace`, `service`, `admin_port` entries — name labels the card, and the remaining routing fields locate the instance's cluster-local admin Service. A file that is unreadable, unparseable, empty, or has an entry missing a required field is a startup failure |
 | `-listen` | Console HTTP listen address (default `:8080`) |
 | `-interval` | Poll interval in seconds (default 60). The first poll runs synchronously at startup, before the HTTP server binds |
-| `-seam-token` | REJECTED when set: a token on the command line lands in shell history and `ps`. Set `SEAM_TOKEN` instead |
+| `-seam-token` | REJECTED when set: direct admin-Service polling does not use a bearer token |
 
 ### Environment
 
-`SEAM_TOKEN` — the SEAM bearer token, and the only way to supply it. The
-token needs only SEAM's read-only `k8s-ro` scope: the console issues GETs
-against `/k8s/<cluster>/api/v1/namespaces/<namespace>/services/<service>:<admin_port>/proxy`
-and nothing else.
+No environment variables are required. The console issues unauthenticated
+GETs against
+`http://<service>.<namespace>.svc.cluster.local:<admin_port>` and nothing
+else. Run one console per Kubernetes cluster so those Service DNS names
+resolve.
 
 ### Outputs
 
@@ -243,8 +244,7 @@ leg's error and skips the rest. A failed poll never stops the process.
 - **0** — graceful SIGINT/SIGTERM shutdown (HTTP drain capped at 5 seconds).
 - **1** — startup or runtime failure: targets file unreadable or
   unparseable, zero targets in it, an entry missing a required field, HTTP
-  listener bind failure, a shutdown error, or no SEAM token in the
-  environment.
+  listener bind failure, or a shutdown error.
 - **2** — missing `-targets`, an undefined flag, or a token passed on the
   rejected `-seam-token` flag.
 
@@ -263,10 +263,9 @@ Positional arguments are ignored (see Shared behavior).
 
 ### Safe use
 
-- **The SEAM token is a credential.** `SEAM_TOKEN` in the Deployment's env
-  source is the only accepted form — `-seam-token` on a command line is
-  rejected because argv lands in shell history and `ps`. The read-only scope
-  is the boundary: the token cannot mutate anything even if it leaks.
+- **The legacy token flag is rejected.** `-seam-token` is retained only to
+  produce a clear usage error for stale invocations; direct Service polling
+  sends no bearer token.
 - **Keep `-listen` off public interfaces** (loopback or tailnet). The
   console exposes fleet topology (clusters, namespaces, services, ports) and
   instance health to anyone who can reach it.

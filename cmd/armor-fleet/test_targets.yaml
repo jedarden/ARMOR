@@ -1,5 +1,5 @@
 # Test targets configuration for armor-fleet
-# Each target represents an ARMOR instance to monitor through SEAM's read-only proxy
+# Each target represents an ARMOR instance with an in-cluster admin Service.
 
 - name: armor-prod-01
   cluster: ardenone-cluster

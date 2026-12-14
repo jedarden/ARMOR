@@ -16,7 +16,7 @@ import (
 func TestSecretFlagsAreRejectedNamingEnvVars(t *testing.T) {
 	bins := builtBinaries(t)
 
-	t.Run("armor-fleet -seam-token is rejected naming SEAM_TOKEN", func(t *testing.T) {
+	t.Run("armor-fleet -seam-token is rejected because polling is direct", func(t *testing.T) {
 		targets := filepath.Join(t.TempDir(), "targets.yaml")
 		const contents = `- name: contract-target
   cluster: contract-cluster
@@ -32,7 +32,7 @@ func TestSecretFlagsAreRejectedNamingEnvVars(t *testing.T) {
 		if res.exitCode == 0 {
 			t.Errorf("armor-fleet accepted -seam-token: exit = 0, want a rejection\n%s", res.combined())
 		}
-		for _, want := range []string{"-seam-token", "SEAM_TOKEN"} {
+		for _, want := range []string{"-seam-token", "without a bearer token"} {
 			if !strings.Contains(res.stderr, want) {
 				t.Errorf("armor-fleet -seam-token rejection missing %q:\n%s", want, res.stderr)
 			}

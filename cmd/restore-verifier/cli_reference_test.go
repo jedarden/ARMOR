@@ -61,10 +61,9 @@ var companionSectionRe = regexp.MustCompile("(?m)^## `(restore-verifier|armor-fl
 var companionBacktickSpan = regexp.MustCompile("`([^`\n]*)`")
 
 // companionEnvName matches an environment variable literal this reference
-// documents. The fleet console's SEAM_TOKEN is covered too; the whole
-// document is checked so a rename anywhere fails here, not in an operator's
-// terminal.
-var companionEnvName = regexp.MustCompile("^(ARMOR|VERIFIER|SEAM)_[A-Z0-9_]+$")
+// documents. The whole document is checked so a rename anywhere fails here,
+// not in an operator's terminal.
+var companionEnvName = regexp.MustCompile("^(ARMOR|VERIFIER)_[A-Z0-9_]+$")
 
 // loadCompanionReference reads the reference document.
 func loadCompanionReference(t *testing.T) string {
@@ -163,7 +162,7 @@ func TestCLIReferenceFlagsMatchRegistry(t *testing.T) {
 	}
 }
 
-// TestCLIReferenceEnvVarNamesExist: every ARMOR_/VERIFIER_/SEAM_ variable the
+// TestCLIReferenceEnvVarNamesExist: every ARMOR_/VERIFIER_ variable the
 // reference names must be read somewhere in the implementation — a renamed
 // or removed variable would leave the reference pointing operators at an
 // env var that does nothing.
@@ -315,15 +314,15 @@ func verifierBinary(t *testing.T) string {
 }
 
 // verifierReferenceEnv returns the subprocess environment with every
-// ARMOR_*/VERIFIER_* variable (and the console's SEAM_TOKEN) stripped, so
-// the documented validation paths are exercised against a clean slate
+// ARMOR_*/VERIFIER_* variable stripped, so the documented validation paths
+// are exercised against a clean slate
 // regardless of what the surrounding environment sets; overrides are
 // appended last.
 func verifierReferenceEnv(t *testing.T, overrides ...string) []string {
 	t.Helper()
 	env := make([]string, 0, len(os.Environ())+len(overrides))
 	for _, kv := range os.Environ() {
-		if strings.HasPrefix(kv, "ARMOR_") || strings.HasPrefix(kv, "VERIFIER_") || strings.HasPrefix(kv, "SEAM_TOKEN=") {
+		if strings.HasPrefix(kv, "ARMOR_") || strings.HasPrefix(kv, "VERIFIER_") {
 			continue
 		}
 		env = append(env, kv)

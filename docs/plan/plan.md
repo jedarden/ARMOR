@@ -1266,16 +1266,13 @@ restore-verifier images (`0.1.1906`) trail ARMOR (`0.1.1913`) although the
 same workflow builds both.
 
 Decisions: `cmd/armor-fleet` polls each target's `/version`, `/armor/canary`
-and `/metrics` through SEAM's read-only Kubernetes API proxy
-(`/k8s/<cluster>/api/v1/namespaces/<ns>/services/<svc>:9001/proxy/...`) on a
-60 s loop, serves `/fleet.json` and a single-page HTML view; targets come from
-a mounted YAML; CI builds it as `ronaldraygun/armor-fleet:<VERSION>` next to
-the other two images; it is deployed on rs-manager and exposed on Traefik's
-`vpn` entrypoint as `armor-fleet.ardenone.com:8444`. Its SEAM read-only
-token is **pre-provisioned by the operator** at
-`secret/rs-manager/armor-fleet/seam-token` (minting a SEAM token is not a
-fleet-worker action); the deployment bead gates on that path's
-`current_version ≥ 1`. Integration into
+and `/metrics` through the target's cluster-local admin Service
+(`http://<service>.<namespace>.svc.cluster.local:<admin_port>/...`) on a 60 s
+loop, serves `/fleet.json` and a single-page HTML view; targets come from a
+mounted YAML with an optional cluster display field; CI builds it as
+`ronaldraygun/armor-fleet:<VERSION>` next to the other two images; it is
+deployed one console per cluster and exposed on the cluster's existing
+operator route. No bearer token is sent. Integration into
 `dashboard.ardenone.com` is an open question. CI propagates each new tag to
 `k8s/iad-ci/armor-test` automatically (same mechanism `news-trader-build`
 uses); production bumps stay explicit commits. The existing drift check also

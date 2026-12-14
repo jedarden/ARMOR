@@ -39,9 +39,6 @@ func LoadTargets(path string) ([]Target, error) {
 		if t.Name == "" {
 			return nil, fmt.Errorf("target %d: name is required", i)
 		}
-		if t.Cluster == "" {
-			return nil, fmt.Errorf("target %s: cluster is required", t.Name)
-		}
 		if t.Namespace == "" {
 			return nil, fmt.Errorf("target %s: namespace is required", t.Name)
 		}

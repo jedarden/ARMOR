@@ -7,6 +7,17 @@ import (
 	"os"
 )
 
+type rejectedFlag struct {
+	set bool
+}
+
+func (f *rejectedFlag) String() string { return "" }
+
+func (f *rejectedFlag) Set(string) error {
+	f.set = true
+	return nil
+}
+
 // The command line is registered at package level, not inside main, so the
 // registry is static: the CLI-reference smoke tests (cli_reference_test.go)
 // read exactly these flags against docs/companion-cli-reference.md.
@@ -14,19 +25,20 @@ var (
 	targetsFile  = flag.String("targets", "", "Path to targets YAML file")
 	listen       = flag.String("listen", ":8080", "Address to listen on")
 	pollInterval = flag.Int("interval", 60, "Poll interval in seconds")
-	// Registered but rejected when set: a SEAM token on the command line
-	// lands in shell history, ps, and session transcripts. Keeping the
-	// registration means a deployment still carrying the flag fails with a
-	// diagnostic naming the environment variable instead of a bare "flag
-	// provided but not defined".
-	seamToken = flag.String("seam-token", "", "DEPRECATED: rejected — set SEAM_TOKEN instead")
+	// Registered but rejected for compatibility with stale invocations. The
+	// fleet console polls in-cluster admin Services and never uses a token.
+	legacyTokenFlag rejectedFlag
 )
+
+func init() {
+	flag.Var(&legacyTokenFlag, "seam-token", "REJECTED: direct admin-Service polling does not use a bearer token")
+}
 
 func main() {
 	flag.Parse()
 
-	if *seamToken != "" {
-		fmt.Fprintf(os.Stderr, "Error: -seam-token no longer accepts the SEAM token: a value on the command line lands in shell history, ps, and transcripts. Set the SEAM_TOKEN environment variable instead\n")
+	if legacyTokenFlag.set {
+		fmt.Fprintf(os.Stderr, "Error: -seam-token is no longer supported: armor-fleet polls ARMOR admin Services directly without a bearer token\n")
 		os.Exit(2)
 	}
 
@@ -34,13 +46,6 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error: -targets flag is required\n")
 		fmt.Fprintf(os.Stderr, "Usage: armor-fleet -targets <file> [-listen <addr>] [-interval <seconds>]\n")
 		os.Exit(2)
-	}
-
-	// Get SEAM token from the environment — the only source
-	token := os.Getenv("SEAM_TOKEN")
-	if token == "" {
-		fmt.Fprintf(os.Stderr, "Error: SEAM token required: set the SEAM_TOKEN environment variable\n")
-		os.Exit(1)
 	}
 
 	// Load targets
@@ -58,7 +63,7 @@ func main() {
 	fmt.Fprintf(os.Stderr, "Loaded %d targets from %s\n", len(targets), *targetsFile)
 
 	// Create and start fleet monitor
-	monitor := NewFleetMonitor(targets, token, *pollInterval)
+	monitor := NewFleetMonitor(targets, *pollInterval)
 	monitor.Start()
 
 	// Start HTTP server
