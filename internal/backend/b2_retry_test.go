@@ -89,13 +89,23 @@ func TestB2BackendGetRangeRetriesOneInjected522(t *testing.T) {
 
 // A persistent transient failure fails after the attempt bound with the
 // original error class, and the metric records the exhaustion. The pipelined
-// reader starts the next block while block 0 retries, so this two-block probe
-// may issue one successful-independent block's attempts before cancellation;
-// the failing block itself still has the configured three-attempt bound.
+// reader starts the next block while block 0 retries, so the sibling block's
+// attempt count is scheduler-dependent: SleepBackoff draws each sleep
+// uniformly from [0, doubling up to the max], so whether the sibling's next
+// retry lands before block 0 exhausts and cancels it is a timer-pacing race,
+// and under package-level load the sibling can stop at its first request.
+// The real invariants are per block, not a cross-block total: the failing
+// block makes exactly its configured three attempts, the sibling stays within
+// its own three-attempt bound, and the sibling overlaps block 0's retries
+// (its first request is dispatched at open, concurrent with block 0's).
+// Counting per Range keeps the assertions on those bounds (armor-f0649016).
 func TestB2BackendGetRangePersistentFailureFailsAfterBound(t *testing.T) {
-	var count atomic.Int64
+	var mu sync.Mutex
+	requests := map[string]int{}
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		count.Add(1)
+		mu.Lock()
+		requests[r.Header.Get("Range")]++
+		mu.Unlock()
 		w.WriteHeader(522)
 	}))
 	defer server.Close()
@@ -107,8 +117,14 @@ func TestB2BackendGetRangePersistentFailureFailsAfterBound(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "cloudflare returned status 522") {
 		t.Fatalf("err = %v, want the original 522 class", err)
 	}
-	if n := count.Load(); n < 5 || n > 6 {
-		t.Fatalf("persistent failure took %d requests, want the bounded 5-6 request pipeline window", n)
+	mu.Lock()
+	failing, sibling := requests["bytes=0-3"], requests["bytes=4-7"]
+	mu.Unlock()
+	if failing != 3 {
+		t.Fatalf("failing block saw %d requests, want exactly its 3-attempt bound", failing)
+	}
+	if sibling < 1 || sibling > 3 {
+		t.Fatalf("pipelined sibling block saw %d requests, want its overlapped first request up to its own 3-attempt bound", sibling)
 	}
 	if dump := m.PrometheusFormat(); !strings.Contains(dump, `armor_backend_retries_total{reason="http_5xx",outcome="exhausted"}`) {
 		t.Fatalf("metrics dump missing the http_5xx/exhausted outcome:\n%s", dump)
