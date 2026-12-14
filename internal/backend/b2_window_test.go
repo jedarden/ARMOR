@@ -296,7 +296,10 @@ func TestB2BackendReadBufferBudgetBoundsConcurrentSlowReaders(t *testing.T) {
 	}))
 	defer server.Close()
 
-	budgetBytes := int64(5 * (blockSize + 1))
+	// Three readers can each hold their first block plus four read-ahead
+	// blocks. Leave one more reservation for the fourth reader, so waiting
+	// for all bodies cannot deadlock before the test starts draining them.
+	budgetBytes := int64((3*5 + 1) * (blockSize + 1))
 	budget := newReadBufferBudget(budgetBytes)
 	b := &B2Backend{
 		cfDomain:         strings.TrimPrefix(server.URL, "https://"),
