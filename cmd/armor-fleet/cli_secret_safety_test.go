@@ -104,23 +104,47 @@ func TestFleetCLIReferencePollErrorsNeverExposeAuthorization(t *testing.T) {
 
 // TestFleetLegacyTokenFlagIsRejected pins the compatibility behavior for the
 // obsolete token flag: direct polling needs no bearer token, so passing the
-// flag is a usage error and never echoes its value.
+// flag is a usage error and never echoes its value. The rejection fires for
+// an empty value too — both the separate-argument and equals forms — rather
+// than a missing-argument error or a silent accept.
 func TestFleetLegacyTokenFlagIsRejected(t *testing.T) {
 	const token = "rejected-token-4safety"
+	env := fleetReferenceEnv(t)
+	targets := fleetSmokeTargets(t)
 
-	_, stderr, code := runFleet(t, fleetReferenceEnv(t),
-		"-targets", fleetSmokeTargets(t),
-		"-seam-token", token,
-	)
-	if code != 2 {
-		t.Errorf("-seam-token: exit = %d, want 2 (usage error)\nstderr:\n%s", code, stderr)
+	cases := []struct {
+		name  string
+		args  []string
+		token string // value that must not appear in the output
+	}{
+		{
+			name:  "non-empty value",
+			args:  []string{"-seam-token", token},
+			token: token,
+		},
+		{
+			name: "empty value as separate argument",
+			args: []string{"-seam-token", ""},
+		},
+		{
+			name: "empty value via equals form",
+			args: []string{"-seam-token="},
+		},
 	}
-	for _, want := range []string{"-seam-token is no longer supported", "without a bearer token"} {
-		if !strings.Contains(stderr, want) {
-			t.Errorf("-seam-token rejection missing %q:\n%s", want, stderr)
-		}
-	}
-	if strings.Contains(stderr, token) {
-		t.Errorf("-seam-token rejection echoed the token value:\n%s", stderr)
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			_, stderr, code := runFleet(t, env, append([]string{"-targets", targets}, tc.args...)...)
+			if code != 2 {
+				t.Errorf("-seam-token: exit = %d, want 2 (usage error)\nstderr:\n%s", code, stderr)
+			}
+			for _, want := range []string{"-seam-token is no longer supported", "without a bearer token"} {
+				if !strings.Contains(stderr, want) {
+					t.Errorf("-seam-token rejection missing %q:\n%s", want, stderr)
+				}
+			}
+			if tc.token != "" && strings.Contains(stderr, tc.token) {
+				t.Errorf("-seam-token rejection echoed the token value:\n%s", stderr)
+			}
+		})
 	}
 }
